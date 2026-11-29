@@ -12,7 +12,7 @@ import { siteUrl, tours } from "./data/tours";
 export const metadata: Metadata = {
   title: "Marrakech to Merzouga Desert Tours | 3 Days Merzouga",
   description:
-    "Book Marrakech to Merzouga desert tours with a specialist local team. Choose 3-day and 4-day Sahara trips with Dades Valley, Todra Gorge, Erg Chebbi camel trekking, private transport, and desert camps.",
+    "Book private Morocco desert tours from Marrakech, including 3-day and 4-day Merzouga routes and a 6-day Sahara journey to Fes and Chefchaouen.",
   alternates: {
     canonical: "/",
   },
@@ -30,7 +30,7 @@ const reasons = [
   ["Professional Drivers", "Calm, experienced drivers who know the High Atlas, Dades Valley, Todra Gorge, and desert roads."],
   ["Comfortable Vehicles", "Air-conditioned transport sized properly for your group, luggage, and long travel days."],
   ["Private Groups", "Your own comfortable vehicle and a more personal pace without unrelated travelers."],
-  ["Flexible Private Tours", "Adjust pickup, hotel level, camp category, pace, and scenic stops when you book privately."],
+  ["Flexible Private Tours", "Adjust pickup, hotel level, pace, scenic stops, or request a particular desert camp."],
   ["Fast Communication", "Clear answers before booking, with WhatsApp and email support for your Morocco itinerary."],
   ["Authentic Experiences", "Kasbahs, valleys, Erg Chebbi dunes, desert camp evenings, and meaningful local stops."],
   ["Clear Pricing", "Simple per-person prices with private upgrades and custom tour advice before you confirm."],
@@ -73,7 +73,7 @@ const schema = [
       "@type": "Offer",
       priceCurrency: "EUR",
       price: tour.startingPrice,
-      description: `From €${tour.startingPrice} ${tour.startingPriceCondition}`,
+      description: `From €${tour.startingPrice} per person, ${tour.startingPriceCondition}`,
       availability: "https://schema.org/InStock",
       itemOffered: {
         "@type": "TouristTrip",
@@ -115,7 +115,7 @@ export default function Home() {
               Marrakech to <span className="text-[#e8b86f]">Merzouga</span> desert tours
             </h1>
             <p className="mx-auto mt-6 max-w-2xl text-base font-semibold leading-relaxed text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.8)] md:text-lg">
-              Compare private 3-day and 4-day Sahara tours from Marrakech to Merzouga, including Dades Valley, Todra Gorge, Erg Chebbi camel trekking, comfortable air-conditioned transport, and authentic desert camp nights.
+              Compare private Sahara tours from Marrakech, from focused 3-day and 4-day Merzouga itineraries to a 6-day journey through Fes, Volubilis, and Chefchaouen.
             </p>
             <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
               <Link href="/tours" className="w-full rounded-xl border border-brand-terracotta bg-brand-terracotta px-8 py-4 text-center text-sm font-black uppercase tracking-wider text-white shadow-lg transition-all duration-300 hover:scale-105 hover:bg-brand-terracotta-dark sm:w-auto">
@@ -153,7 +153,7 @@ export default function Home() {
         <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[1fr_0.8fr] lg:items-center">
           <SectionHeading eyebrow="Welcome to 3 Days Merzouga" title="A local team for clear, comfortable Sahara travel.">
             <p>
-              We specialize in private Marrakech to Merzouga desert tours because a focused route creates better trips. Couples, families, friends, and groups travel with a professional team in a comfortable air-conditioned vehicle, with flexible pacing, customized stops, and camp upgrades when requested. Our local drivers know the High Atlas road, the valleys, and the desert rhythm, so every itinerary is practical, memorable, and easy to book with confidence.
+              We specialize in private Marrakech to Merzouga desert tours because a focused route creates better trips. Couples, families, friends, and groups travel with a professional team in a comfortable air-conditioned vehicle, with flexible pacing and customized stops. Every normal package includes a luxury desert tent with a real bed, heating/AC, and a private internal bathroom.
             </p>
             <p>
               3 Days Merzouga is operated by <a href={operatorUrl} className="font-bold text-brand-terracotta underline decoration-brand-terracotta/35 underline-offset-4 transition hover:decoration-brand-terracotta">Atlas Toubkal Trek</a>, our established local Morocco travel team based in Imlil and Marrakech.
@@ -172,10 +172,10 @@ export default function Home() {
 
       <section className="bg-white px-4 py-20 sm:px-6 lg:px-8" id="tours">
         <div className="mx-auto max-w-7xl">
-          <SectionHeading eyebrow="Merzouga Desert Tours" title="Choose your Marrakech to Merzouga desert tour." center>
-            <p>Find the Sahara itinerary that fits your time: a 3-day Marrakech to Fes desert tour, a classic 3-day Marrakech to Merzouga desert tour, or a slower 4-day private Sahara trip with Dades Valley, Todra Gorge, Erg Chebbi camel trekking, and desert camp accommodation.</p>
+          <SectionHeading eyebrow="Private Morocco Desert Tours" title="Choose the Sahara route that fits your journey." center>
+            <p>Find the Sahara itinerary that fits your route: a 3-day Marrakech to Fes crossing, a classic 3-day Marrakech to Merzouga round trip, or a 4-day private circuit through Zagora, the Anti-Atlas, Erg Chebbi, Todra Gorge, and Dades Valley.</p>
           </SectionHeading>
-          <div className="mt-12 grid gap-8 lg:grid-cols-3">
+          <div className="mt-12 grid gap-8 lg:grid-cols-2 xl:grid-cols-4">
             {tours.map((tour, index) => (
               <TourCard
                 key={tour.slug}
@@ -187,7 +187,7 @@ export default function Home() {
           </div>
           <div className="mt-10 overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-sm">
             <table className="w-full min-w-[640px] border-collapse text-left text-sm">
-              <caption className="sr-only">Compare Marrakech to Merzouga desert tours by duration, destination, and starting price</caption>
+              <caption className="sr-only">Compare private desert tours from Marrakech by duration, destination, and starting price</caption>
               <thead className="bg-brand-slate text-white">
                 <tr>
                   <th scope="col" className="px-5 py-4 font-black">Tour</th>
@@ -221,7 +221,7 @@ export default function Home() {
           <div className="max-w-3xl">
             <p className="text-xs font-black uppercase tracking-[0.24em] text-[#e8b86f]">Why choose us</p>
             <h2 className="mt-3 text-2xl font-black uppercase tracking-tight sm:text-3xl">Why choose 3 Days Merzouga for your Marrakech desert tour?</h2>
-            <p className="mt-4 max-w-2xl text-sm leading-6 text-white/70">With local drivers, flexible booking, clear communication, and proven Sahara routes, we organize Merzouga experiences that feel safe, warm, and memorable.</p>
+            <p className="mt-4 max-w-2xl text-sm leading-6 text-white/70">With local route knowledge, flexible private planning, and clear communication, we help travelers understand the journey before they request a booking.</p>
           </div>
           <div className="mt-8 grid gap-px overflow-hidden rounded-lg border border-white/10 bg-white/10 shadow-lg sm:grid-cols-2 lg:grid-cols-4">
             {reasons.map(([title, text], index) => (
@@ -260,7 +260,7 @@ export default function Home() {
               <p className="text-xs font-black uppercase tracking-[0.22em] text-brand-terracotta">Operated by Atlas Toubkal Trek</p>
               <h2 id="operator-trust" className="mt-3 text-2xl font-black tracking-tight text-slate-950 sm:text-3xl">Backed by established local Morocco travel operations.</h2>
               <p className="mt-4 leading-7 text-slate-700">
-                3 Days Merzouga is operated by {operatorName}, a registered local Morocco travel team based in Imlil and Marrakech. Every tour is staffed by native professional drivers who know the Atlas passes, southern valleys, and Sahara routes intimately.
+                3 Days Merzouga is operated by {operatorName}, a Morocco travel team with operating roots in Imlil and Marrakech. Tour arrangements are coordinated by local staff familiar with the Atlas passes, southern valleys, and Sahara routes.
               </p>
               <p className="mt-3 leading-7 text-slate-700">
                 You can review the operator’s genuine Google business profile and real traveler feedback directly on Google Maps.

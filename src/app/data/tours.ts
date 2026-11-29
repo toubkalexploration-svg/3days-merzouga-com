@@ -1,5 +1,5 @@
 import { contactEmail, contactPhoneDisplay } from "./contact";
-import { photos, siteUrl, type SiteImage } from "./site";
+import { photos, siteUrl } from "./site";
 
 export type PriceTier = {
   minPeople: number;
@@ -30,12 +30,12 @@ export type Tour = {
   endingCity: string;
   tripType: "round-trip" | "one-way";
   tourType: "private" | "shared" | "both";
+  maximumGroupSize?: number;
   startingPrice: number;
   /** Human-readable condition for the "From" price, e.g. "based on 5 or more travelers" */
   startingPriceCondition: string;
   heroImage: string;
   cardImage: string;
-  gallery: SiteImage[];
   summary: string;
   positioning: string;
   bestFor: string[];
@@ -85,10 +85,10 @@ export type Tour = {
 // ---------------------------------------------------------------------------
 
 const commonIncluded = [
-  "Air-conditioned transportation from Marrakech and back",
+  "Air-conditioned transportation for the published itinerary",
   "Professional local driver experienced with desert roads",
   "Breakfasts and dinners during overnight stays",
-  "Desert camp accommodation in Merzouga",
+  "Luxury desert camp tent with a real bed, heating/AC, and a private internal bathroom",
   "Hotel or kasbah accommodation during the journey",
   "Scenic stops and photo opportunities throughout the route",
 ];
@@ -118,7 +118,7 @@ export const sharedFaqs: FaqItem[] = [
   {
     question: "Are your desert tours suitable for children and families?",
     answer:
-      "Yes. Families are welcome, and we can adjust the pace, stops, pickup time, and accommodation style around children. For younger children, the 4-day Merzouga tour is usually the most comfortable option because the driving is spread out.",
+      "Yes. Families are welcome, and private tours allow us to adjust stops, pickup time, and accommodation style around children. Every Sahara route includes substantial driving, so share the children's ages and we will explain which itinerary best fits your family.",
   },
   {
     question: "Is there a minimum number of participants?",
@@ -133,7 +133,7 @@ export const sharedFaqs: FaqItem[] = [
   {
     question: "How far in advance should I book?",
     answer:
-      "Booking at least two weeks ahead is best, especially for spring, autumn, holidays, and luxury camp upgrades. Last-minute tours may still be possible if vehicles and camps are available.",
+      "Booking at least two weeks ahead is best, especially for spring, autumn, holidays, and requests for a specific camp. Last-minute tours may still be possible if vehicles and camps are available.",
   },
   {
     question: "How do I book a Merzouga desert tour?",
@@ -142,7 +142,7 @@ export const sharedFaqs: FaqItem[] = [
   {
     question: "Can I reserve a specific travel date?",
     answer:
-      "Yes. We organize tours around your preferred date when drivers, vehicles, and desert camp rooms are available. For peak dates, booking early gives you the best choice of camp category.",
+      "Yes. We organize tours around your preferred date when drivers, vehicles, and desert camp tents are available. For peak dates, booking early gives you the best chance of securing your preferred camp.",
   },
   {
     question: "Can I change my tour date after booking?",
@@ -175,14 +175,14 @@ export const sharedFaqs: FaqItem[] = [
       "Tours around Eid al-Fitr and Eid al-Adha depend on driver, camp, restaurant, and local service availability. If your dates fall close to a major holiday, contact us early so we can advise on the best plan.",
   },
   {
-    question: "What types of desert camps are available in Merzouga?",
+    question: "What type of desert camp is included?",
     answer:
-      "Standard and upgraded desert camps can be arranged. Standard camps offer a traditional desert stay with comfortable bedding, while upgraded or luxury camps usually add larger tents, more privacy, and private bathroom options.",
+      "The normal tour package already includes a luxury desert tent with a real bed, heating/AC, and a private internal bathroom. We confirm the exact camp and room arrangement before booking.",
   },
   {
-    question: "Can I choose or upgrade my desert camp?",
+    question: "Can I request a specific desert camp?",
     answer:
-      "Yes. Tell us if you prefer a standard, upgraded, or luxury camp before booking. Upgrades depend on availability and may change the tour price.",
+      "Yes. If you already have a particular camp in mind, send us its name before booking. If that property costs more than the luxury camp included in the normal package, we will show the upgrade amount clearly in your quote.",
   },
   {
     question: "Can I book my own desert camp separately?",
@@ -197,7 +197,7 @@ export const sharedFaqs: FaqItem[] = [
   {
     question: "Do hotels and desert camps provide towels and toiletries?",
     answer:
-      "Most hotels, riads, kasbahs, and upgraded camps provide towels and basic toiletries. For standard camps, we still recommend packing personal essentials and a small towel if you prefer to have your own.",
+      "Hotels, riads, kasbahs, and the included luxury camp normally provide towels and basic toiletries. We still recommend carrying your personal essentials, and we confirm the selected accommodation facilities before departure.",
   },
   {
     question: "Where will I be picked up in Marrakech?",
@@ -267,10 +267,9 @@ export const tours: Tour[] = [
     tripType: "one-way",
     tourType: "private",
     startingPrice: 250,
-    startingPriceCondition: "per person, based on 5 or more travelers",
-    heroImage: photos.camelCaravanSunset.src,
-    cardImage: photos.todraGorge.src,
-    gallery: [photos.todraGorge],
+    startingPriceCondition: "based on 5 or more travelers",
+    heroImage: photos.threeDayFesHero.src,
+    cardImage: photos.threeDayFesHero.src,
     summary:
       "A complete 3-day Marrakech to Fes desert tour via Merzouga, with Ait Ben Haddou, Dades Valley, Todra Gorge, Erg Chebbi camel trekking, and a Sahara camp night.",
     positioning:
@@ -297,7 +296,7 @@ export const tours: Tour[] = [
       longestDrivingDay: "Day 1 (Marrakech to Dades Valley, approx. 7 hrs) and Day 3 (Merzouga to Fes, approx. 7–8 hrs)",
       availability: "Private tour — dedicated vehicle for your group",
       accommodationNights: "1 night hotel or kasbah (Dades Valley), 1 night desert camp (Merzouga)",
-      campCategories: "Standard or upgraded Berber desert camp (your choice at booking)",
+      campCategories: "Luxury tent included: real bed, heating/AC, and private internal bathroom",
       mealsIncluded: "2 breakfasts, 2 dinners (camp and hotel)",
       majorExclusions: "Lunches, drinks, entrance fees, optional activities, travel insurance",
       returnTime: "Late afternoon or early evening arrival in Fes on Day 3",
@@ -315,14 +314,14 @@ export const tours: Tour[] = [
         heading: "Honest drive times and how the days feel",
         body: [
           "This is a real road-trip itinerary, so it helps to know the driving up front. Day one from Marrakech to the Dades Valley is roughly 7 hours of driving broken by the Tizi n'Tichka pass, Ait Ben Haddou, and Ouarzazate. Day two from Dades to Merzouga is around 5 hours with the Todra Gorge walk and tea stops in between. Day three from Merzouga to Fes is the longest at about 7 to 8 hours through the Ziz Valley, Midelt, the cedar forest and Ifrane.",
-          "Because the scenery changes constantly and we stop for photos, viewpoints, mint tea and legs-stretching breaks, the hours pass more easily than the numbers suggest. Travelers who strongly dislike long driving days often prefer the slower 4-day Merzouga tour instead, which stays in Marrakech at the end.",
+          "Because the scenery changes constantly and we stop for photos, viewpoints, mint tea and legs-stretching breaks, the hours pass more easily than the numbers suggest. Travelers with four days can instead choose the broader circuit through Zagora and the Anti-Atlas before returning through Dades and Ait Ben Haddou.",
         ],
       },
       {
         heading: "The night in the Sahara at Erg Chebbi",
         body: [
           "The heart of the trip is the late-afternoon camel trek into the Erg Chebbi dunes. You ride out as the light turns gold, watch the sun set over the sand sea, and reach a Berber desert camp for dinner, drumming around the fire and a night under an unusually clear sky. In the morning you wake early for sunrise over the dunes before riding back to Merzouga for breakfast.",
-          "If you would rather not ride a camel, we can arrange a 4x4 transfer to the camp instead. Standard or upgraded camp categories can be requested when you book.",
+          "If you would rather not ride a camel, ask about a 4x4 transfer when you book. The normal package includes a luxury tent with a real bed, heating/AC, and a private internal bathroom; a specific preferred camp may require a supplement.",
         ],
       },
     ],
@@ -440,10 +439,9 @@ export const tours: Tour[] = [
     tripType: "round-trip",
     tourType: "private",
     startingPrice: 230,
-    startingPriceCondition: "per person, based on 5 or more travelers",
-    heroImage: photos.camelCaravanSunset.src,
-    cardImage: photos.travelerDunes.src,
-    gallery: [photos.travelerDunes],
+    startingPriceCondition: "based on 5 or more travelers",
+    heroImage: photos.threeDayMarrakechHero.src,
+    cardImage: photos.threeDayMarrakechHero.src,
     summary:
       "Our classic 3-day Marrakech to Merzouga desert tour with Dades Valley, Todra Gorge, Erg Chebbi camel trekking, and a Sahara camp night.",
     positioning:
@@ -470,7 +468,7 @@ export const tours: Tour[] = [
       longestDrivingDay: "Day 3 (Merzouga to Marrakech, approx. 8–9 hrs) — plan a relaxed evening on return",
       availability: "Private tour — dedicated vehicle for your group",
       accommodationNights: "1 night hotel or kasbah (Dades Valley), 1 night desert camp (Merzouga)",
-      campCategories: "Standard or upgraded Berber desert camp (your choice at booking)",
+      campCategories: "Luxury tent included: real bed, heating/AC, and private internal bathroom",
       mealsIncluded: "2 breakfasts, 2 dinners (camp and hotel)",
       majorExclusions: "Lunches, drinks, entrance fees, optional activities, travel insurance",
       returnTime: "Evening arrival in Marrakech on Day 3, typically between 6 pm and 9 pm",
@@ -488,14 +486,14 @@ export const tours: Tour[] = [
         heading: "An honest look at the driving",
         body: [
           "Day one to the Dades Valley is the longest outbound push — roughly 7 hours of driving spread across the Tizi n'Tichka pass, Ait Ben Haddou and Ouarzazate. Day two to Merzouga is around 5 hours with the Todra Gorge walk in the middle. Day three back to Marrakech is another long day of about 8 to 9 hours, so plan a relaxed evening once you return rather than booking a tight flight or late activity.",
-          "If the return-day drive sounds like too much, the 4-day Marrakech to Merzouga tour spreads the same route over an extra night and adds a full day in the desert. It is the better choice for families with young children and anyone who prefers a slower pace.",
+          "If the direct return-day drive sounds like too much, the 4-day Marrakech to Merzouga circuit returns through Todra Gorge and Dades Valley, with the third night in Dades before continuing to Ait Ben Haddou and Marrakech.",
         ],
       },
       {
         heading: "Camel trek, sunset and the desert camp",
         body: [
           "You reach Merzouga in the late afternoon of day two, which is exactly the right time to begin the camel trek. The ride into the dunes takes about an hour, timed so you are among the sand as the sun goes down. Dinner, Berber music and a sky full of stars follow at the camp, and you wake for sunrise before riding back.",
-          "Camp comfort is flexible. A standard camp is more than enough for most travelers, while an upgraded or luxury camp adds better bedding, larger tents and private bathrooms. Tell us your preference and group size when you enquire and we will confirm what is available for your dates.",
+          "The normal package includes a luxury desert tent with a real bed, heating/AC, and a private internal bathroom. If you have a particular camp in mind, tell us its name and we will confirm availability and any difference in price.",
         ],
       },
       {
@@ -561,7 +559,7 @@ export const tours: Tour[] = [
       {
         question: "Can I upgrade the Merzouga desert camp?",
         answer:
-          "Yes. Standard and upgraded camp options can be arranged depending on availability, including more comfortable tents and private bathroom options when requested in advance.",
+          "A luxury camp tent with a real bed, heating/AC, and a private internal bathroom is already included. You can request a particular camp, subject to availability and any price difference.",
       },
       {
         question: "What if I don't want to ride a camel?",
@@ -611,104 +609,103 @@ export const tours: Tour[] = [
     tripType: "round-trip",
     tourType: "private",
     startingPrice: 300,
-    startingPriceCondition: "per person, based on 5 or more travelers",
-    heroImage: photos.camelCaravanSunset.src,
-    cardImage: photos.groupCamelTrek.src,
-    gallery: [photos.groupCamelTrek],
+    startingPriceCondition: "based on 5 or more travelers",
+    heroImage: photos.fourDayTourHero.src,
+    cardImage: photos.fourDayTourHero.src,
     summary:
-      "A 4-day Marrakech to Merzouga desert tour with a full extra day in the Sahara, giving more time around Erg Chebbi before the long return to Marrakech.",
+      "A private 4-day desert circuit from Marrakech through the Draa Valley and Zagora to Erg Chebbi, returning by Todra Gorge, Dades Valley, Ait Ben Haddou, and the High Atlas.",
     positioning:
-      "Best for travelers who want the Marrakech to Merzouga route to feel immersive rather than rushed, with a full discovery day in the desert before the final return.",
+      "Best for travelers who want a varied Sahara journey through two desert regions, the Anti-Atlas, Erg Chebbi, dramatic gorges, and Morocco's southern kasbah route.",
     bestFor: [
-      "Families with children who benefit from a gentler daily pace",
-      "Photographers who want sunrise, sunset and golden-hour time in the dunes",
-      "Travelers who want more than a single overnight in the Sahara",
-      "Anyone who wants to meet local Berber communities near Merzouga",
+      "Travelers who prefer a circular route with different scenery each day",
+      "Couples, families, and friends who want a private vehicle and flexible stops",
+      "Photographers interested in oasis valleys, volcanic landscapes, dunes, and kasbahs",
+      "Visitors who want to combine Zagora and Erg Chebbi in one four-day itinerary",
     ],
-    route: ["Marrakech", "Ait Ben Haddou", "Dades Valley", "Todra Gorge", "Merzouga", "Marrakech"],
-    overnightStops: ["Dades Valley", "Merzouga", "Merzouga"],
+    route: ["Marrakech", "Zagora", "Merzouga", "Todra Gorge", "Dades Valley", "Ait Ben Haddou", "Marrakech"],
+    overnightStops: ["Zagora", "Merzouga", "Dades Valley"],
     highlights: [
-      "A calmer four-day pace with a full desert discovery day",
-      "Explore Dades Valley, Todra Gorge, and Erg Chebbi at a relaxed pace",
-      "A full day based in Merzouga — sunrise, sunset, and optional desert activities",
-      "More time around the dunes for families and photographers",
-      "Private upgrades and custom accommodation available",
+      "Follow the palm-filled Draa Valley south to Zagora",
+      "Cross the stark Anti-Atlas landscapes through Tazarine and Alnif",
+      "Reach Erg Chebbi for sunset, a desert camp night, and Sahara sunrise",
+      "Return through Todra Gorge, Dades Valley, Skoura, and Ait Ben Haddou",
+      "Luxury desert tent included, with specific camp requests available on request",
     ],
     quickFacts: {
       start: "Marrakech (hotel or riad pickup)",
       finish: "Marrakech (hotel or riad drop-off)",
-      totalDistanceKm: "Approximately 1,100–1,150 km round trip over 4 days",
-      longestDrivingDay: "Day 4 (Merzouga to Marrakech direct, approx. 8–9 hrs) — a long final day",
+      totalDistanceKm: "Approximately 1,200–1,300 km over the complete 4-day circuit",
+      longestDrivingDay: "Day 1 to Zagora (approx. 7 hrs including the mountain and valley route)",
       availability: "Private tour — dedicated vehicle for your group",
-      accommodationNights: "1 night hotel or kasbah (Dades Valley), 2 nights desert camp or Merzouga accommodation",
-      campCategories: "Standard or upgraded Berber desert camp (your choice at booking)",
+      accommodationNights: "1 night in Zagora, 1 night at an Erg Chebbi desert camp, 1 night in Dades Valley",
+      campCategories: "Luxury tent included: real bed, heating/AC, and private internal bathroom",
       mealsIncluded: "3 breakfasts, 3 dinners (camp and hotel)",
       majorExclusions: "Lunches, drinks, entrance fees, optional activities (quad, sandboard, buggy), travel insurance",
-      returnTime: "Evening arrival in Marrakech on Day 4, typically between 6 pm and 9 pm",
+      returnTime: "Late-afternoon or evening arrival in Marrakech on Day 4, depending on stops and traffic",
       customizable: true,
     },
     experience: [
       {
-        heading: "What the extra day actually buys you",
+        heading: "Two desert regions in one continuous circuit",
         body: [
-          "The 4-day Marrakech to Merzouga tour follows the same route as the 3-day version but adds a full day based in Merzouga. Instead of turning around the morning after you arrive at the dunes, you get an entire day to explore the area at your own pace. That single extra day changes the whole feel of the trip: more time to walk, photograph, and rest in the desert rather than passing through it.",
-          "For many travelers this is the difference between ticking the Sahara off a list and genuinely experiencing it. It is the version we most often recommend to families, couples on honeymoon, and anyone travelling with a camera.",
+          "This four-day route does not simply add a stationary day to the classic three-day tour. It travels south through the Draa Valley to Zagora, crosses the Anti-Atlas toward Merzouga, and returns through Todra Gorge, Dades Valley, and Ait Ben Haddou. The result is a genuine circuit with a different landscape and overnight stop each day.",
+          "Zagora introduces the palm oases and pre-Sahara. Erg Chebbi brings the high dunes and desert camp. The return route then changes again, moving through limestone gorges, rose country, historic kasbahs, and the High Atlas before reaching Marrakech.",
         ],
       },
       {
-        heading: "The Merzouga desert discovery day in detail",
+        heading: "From the Draa Valley across the Anti-Atlas",
         body: [
-          "The bonus day around Erg Chebbi is yours to shape. Popular options include visiting Khamlia to hear the Gnawa music of a community with West African roots, exploring the old caravan town and Sunday market at Rissani, and seeing the fossil workshops near Erfoud where ancient marine fossils are cut from the rock.",
-          "You can also drive 4x4 tracks to meet nomad families still living near the dunes, walk to a quieter stretch of sand for sunset, or simply slow down at camp. Optional activities such as quad biking, sandboarding and buggy rides can be added locally.",
+          "Day one follows the long oasis corridor of the Draa Valley toward Zagora. On day two the road turns east through Tazarine and Alnif, where dark rock, open plateaus, small oases, and fossil country replace the High Atlas scenery.",
+          "This crossing is the defining difference between this itinerary and the direct Merzouga route. It creates a broader view of southern Morocco before the first sight of the Erg Chebbi dunes in the late afternoon.",
         ],
       },
       {
-        heading: "Be prepared for a long Day 4 return",
+        heading: "A Sahara night followed by the gorge route",
         body: [
-          "The main benefit of the 4-day tour is more time in the desert — not a shorter driving day on the return. Day 4 is a direct drive from Merzouga back to Marrakech, which takes approximately 8 to 9 hours. This is the same long return leg as the 3-day version.",
-          "The difference is that you arrive at Day 4 having had a genuine rest day rather than facing the return immediately after the dunes. Most travelers find this makes the final day far easier to manage, but you should still plan a relaxed evening in Marrakech and avoid tight onward connections on Day 4.",
+          "The Erg Chebbi stay is the heart of the tour: sunset among the dunes, dinner and an overnight luxury camp, followed by sunrise and breakfast. The included tent has a real bed, heating/AC, and a private internal bathroom. Camel access or a 4x4 alternative is confirmed with your quote.",
+          "After Merzouga, the itinerary continues west rather than returning directly to Marrakech. Rissani, Tinghir, Todra Gorge, and Dades Valley divide the return into two days and place the third night in Dades.",
         ],
       },
       {
-        heading: "A calmer pace for families and photographers",
+        heading: "What to expect from the pace",
         body: [
-          "Spread across four days, the outbound driving is more manageable: Day 1 to Dades Valley, Day 2 to Merzouga, Day 3 fully in the desert. This gives families with children more room to stop, rest, and adjust the pace without the constant pressure of the next drive.",
-          "Because you have two chances at the dunes — sunset on your arrival evening and sunrise the next morning — plus a flexible day for golden-hour photography, the 4-day tour is the stronger choice for anyone who wants to photograph the desert seriously.",
+          "This remains a substantial road trip, with roughly six to seven hours of pure driving on the longest days. Visits, meals, viewpoints, and comfort breaks make the total travel day longer, so the route suits travelers who enjoy changing landscapes as much as the destinations themselves.",
+          "The advantage over the three-day round trip is not a rest day in Merzouga. It is the varied circular route, a third overnight stop, and a return that avoids one direct eight-to-nine-hour push from Merzouga to Marrakech.",
         ],
       },
     ],
     itinerary: [
       {
         day: "Day 1",
-        title: "Marrakech to Dades Valley",
+        title: "Marrakech to the Draa Valley and Zagora",
         description:
-          "Cross the Atlas Mountains from Marrakech and visit Ait Ben Haddou before continuing to Ouarzazate for Taourirt Kasbah. Continue through Skoura, palm groves, and the Valley of Roses toward Dades Valley. After arrival, enjoy a gentle walk near the river and the Dades Gorges in the evening, then settle in for dinner and overnight in Dades Valley.",
-        stops: ["Ait Ben Haddou", "Taourirt Kasbah", "Skoura", "Dades Valley", "Dades Gorges"],
+          "Leave Marrakech for the High Atlas and cross the Tizi n'Tichka road toward Ouarzazate. After time for mountain viewpoints and a stop in the Ouarzazate area, turn south through the palm-filled Draa Valley. Continue past oasis villages and earthen kasbahs to Zagora for dinner and your first hotel or kasbah night.",
+        stops: ["High Atlas", "Tizi n'Tichka", "Ouarzazate", "Draa Valley", "Zagora"],
         drivingTime: "Approximately 7 hours driving",
       },
       {
         day: "Day 2",
-        title: "Dades Valley to Merzouga camp",
+        title: "Zagora across the Anti-Atlas to Merzouga",
         description:
-          "Travel from Dades Valley toward Merzouga at a comfortable pace, with stops for tea, viewpoints, and short breaks that make the desert road easier. Walk inside Todra Gorge before continuing through oasis towns, Erfoud, and the desert gateway villages. Reach Merzouga for camel trekking, sunset in Erg Chebbi, dinner, and a desert camp night.",
-        stops: ["Dades Valley", "Todra Gorge", "Erfoud", "Merzouga", "Desert camp"],
-        drivingTime: "Approximately 5 hours driving",
+          "Travel east from Zagora across the open Anti-Atlas landscapes, passing Tazarine and the oasis town of Alnif before continuing toward Erfoud and Merzouga. Arrive near Erg Chebbi in the late afternoon for the agreed camp transfer, sunset in the dunes, dinner, and an overnight desert stay.",
+        stops: ["Zagora", "Tazarine", "Alnif", "Erfoud", "Merzouga", "Erg Chebbi camp"],
+        drivingTime: "Approximately 6 hours driving",
       },
       {
         day: "Day 3",
-        title: "Merzouga desert discovery day",
+        title: "Merzouga to Todra Gorge and Dades Valley",
         description:
-          "A full day based around Merzouga with optional visits to Khamlia village, Rissani market, the fossil workshops near Erfoud, nomad tracks near the dunes, and relaxed time at or near the camp. Optional quad biking, sandboarding, or buggy rides can be arranged locally. This is the day that distinguishes the 4-day tour from the 3-day version — no driving commitment, just desert time.",
-        stops: ["Khamlia", "Rissani", "Erg Chebbi", "Merzouga"],
-        drivingTime: "No long driving — this is your Merzouga discovery day",
+          "Begin with sunrise near the dunes and breakfast before leaving Merzouga. Continue through Rissani and oasis country toward Tinghir, then stop for a walk in Todra Gorge. Follow the kasbah-lined road to Dades Valley for dinner and your third overnight stay.",
+        stops: ["Erg Chebbi", "Rissani", "Tinghir", "Todra Gorge", "Dades Valley"],
+        drivingTime: "Approximately 4–5 hours driving",
       },
       {
         day: "Day 4",
-        title: "Merzouga to Marrakech",
+        title: "Dades Valley, Ait Ben Haddou, and Marrakech",
         description:
-          "The final day is a direct return from Merzouga to Marrakech, crossing the pre-Sahara valleys and High Atlas road with stops chosen around the pace of your group. This is a long driving day of approximately 8 to 9 hours — plan a relaxed evening in Marrakech and avoid scheduling a tight flight or onward connection the same night.",
-        stops: ["Merzouga", "Pre-Sahara route", "Ouarzazate area", "High Atlas", "Marrakech"],
-        drivingTime: "Approximately 8–9 hours driving",
+          "Travel through the Valley of Roses and Skoura toward Ouarzazate, then continue to Ait Ben Haddou for time to explore the historic ksar. Cross the High Atlas by the Tizi n'Tichka road and return to your Marrakech accommodation in the late afternoon or evening.",
+        stops: ["Dades Valley", "Valley of Roses", "Skoura", "Ait Ben Haddou", "High Atlas", "Marrakech"],
+        drivingTime: "Approximately 6 hours driving",
       },
     ],
     included: commonIncluded,
@@ -723,44 +720,44 @@ export const tours: Tour[] = [
     ],
     faqs: [
       {
-        question: "Why choose four days instead of three?",
+        question: "How is this route different from the three-day Merzouga tour?",
         answer:
-          "Four days gives you a full Merzouga discovery day — time to explore the dunes, visit Khamlia, Rissani, and nomad areas without being rushed back to Marrakech the next morning. The outbound route is the same, but you arrive at the long return drive feeling properly rested in the desert.",
+          "The four-day tour travels south through the Draa Valley and Zagora, crosses the Anti-Atlas to Merzouga, and returns through Todra, Dades, and Ait Ben Haddou. The three-day tour uses the more direct Dades and Todra route in both directions and has one fewer overnight stop.",
       },
       {
-        question: "Is Day 4 really a long drive?",
+        question: "Where do we sleep on each night?",
         answer:
-          "Yes. Day 4 is a direct return from Merzouga to Marrakech, which takes approximately 8 to 9 hours of driving with scenic stops. The benefit of 4 days is not a shorter return — it is more time in the Sahara before that return. Plan a relaxed evening in Marrakech and avoid tight onward flights on the same night.",
+          "The planned route uses a hotel or kasbah in Zagora on Night 1, the included luxury camp near Erg Chebbi on Night 2, and a hotel or kasbah in Dades Valley on Night 3. We confirm the specific properties before you book.",
       },
       {
-        question: "What happens on the Merzouga desert discovery day?",
+        question: "Does the tour include both Zagora and Merzouga?",
         answer:
-          "The extra desert day can include Khamlia village, Rissani, nomad-area 4x4 tracks, palm groves, relaxed dune time, or optional adventure activities such as quad biking and sandboarding — depending on your interests and the pace your group prefers.",
+          "Yes. Zagora is the first overnight stop after the Draa Valley, while Merzouga and the Erg Chebbi dunes are reached on Day 2 for the desert camp night. They are different landscapes and form two distinct stages of the circuit.",
       },
       {
-        question: "Is this 4-day tour better for families?",
+        question: "Is this an easy-paced tour?",
         answer:
-          "Yes. The calmer outbound pace and full rest day in Merzouga make this the most family-friendly Sahara option we offer. We can also provide car seats on request and adjust stops around nap and meal times.",
+          "It is better balanced than returning directly from Merzouga to Marrakech, but it is still a substantial road journey. Expect four active travel days, with approximately six to seven hours of pure driving on the longest days plus sightseeing and meal stops.",
       },
       {
-        question: "Is the 4-day tour suitable for young children?",
+        question: "Is the camel ride definitely included?",
         answer:
-          "It is our most comfortable Sahara itinerary for children. Days 1 and 2 are structured the same as the 3-day tour, but the rest day on Day 3 removes the back-to-back pressure. Day 4 is still a long return, so plan accordingly.",
+          "The camp arrival experience can be arranged by camel or, where available, by 4x4. The luxury tent is included; if you request a particular camp, we confirm its availability and any price supplement in writing.",
       },
       {
         question: "Can we add quad biking, sandboarding, or a buggy ride?",
         answer:
-          "Yes. These are optional local activities that fit naturally into the desert discovery day. Tell us who wants to take part and we will arrange it near the camp so it does not disrupt the rest of the group.",
+          "These are optional activities and are not part of the published base price. Tell us what interests you and we will confirm what is available, the timing, and any extra cost before the tour.",
       },
       {
         question: "How does the price compare to the 3-day tour?",
         answer:
-          "The 4-day tour costs more because it adds a night, meals, and a full extra day of transport and local services. For travelers who want real time in the desert rather than a quick overnight, most find the extra day worth it. See our 3-Day vs 4-Day comparison guide for a full breakdown.",
+          "The 4-day tour adds a third hotel night and follows a broader circuit through Zagora and the Anti-Atlas. The 3-day route is more compact; the 4-day route is designed for travelers who value landscape variety and a different return road.",
       },
       {
         question: "Can the 4-day tour end in Fes instead of Marrakech?",
         answer:
-          "Yes. We can reshape the four days into a Marrakech-to-Fes crossing with an extra desert day, so you enjoy the slower pace and still finish in Fes. Ask us for a custom quote with your flight details.",
+          "This published circuit returns to Marrakech. A route finishing in Fes would be a different custom itinerary, so send us your dates and flight plans and we will confirm whether it can be arranged and quote it separately.",
       },
     ],
     relatedTourSlugs: [
@@ -768,9 +765,215 @@ export const tours: Tour[] = [
       "3-day-marrakech-to-fes-desert-tour",
     ],
     seo: {
-      title: "4-Day Marrakech to Merzouga Desert Tour",
+      title: "4-Day Marrakech to Merzouga Desert Tour via Zagora",
       description:
-        "Book a 4-day Merzouga desert tour from Marrakech with a full Sahara discovery day, Dades Valley, Todra Gorge, Erg Chebbi camp, and private options.",
+        "Private 4-day Marrakech to Merzouga desert tour via the Draa Valley, Zagora, Anti-Atlas, Erg Chebbi, Todra Gorge, Dades Valley, and Ait Ben Haddou.",
+    },
+  },
+  {
+    slug: "6-day-marrakech-to-chefchaouen-desert-tour",
+    status: "published",
+    title: "6-Day Marrakech to Chefchaouen Desert Tour",
+    shortTitle: "Marrakech to Chefchaouen Tour",
+    duration: "6 days / 5 nights",
+    durationDays: 6,
+    durationNights: 5,
+    departureCity: "Marrakech",
+    endingCity: "Chefchaouen",
+    tripType: "one-way",
+    tourType: "private",
+    maximumGroupSize: 6,
+    startingPrice: 580,
+    startingPriceCondition: "based on 6 travelers",
+    heroImage: photos.sixDayChefchaouenHero.src,
+    cardImage: photos.sixDayChefchaouenHero.src,
+    summary:
+      "A private six-day journey from Marrakech to Chefchaouen through Ait Ben Haddou, Dades Valley, Erg Chebbi, Fes, Volubilis, and the Rif Mountains.",
+    positioning:
+      "Travel from Morocco's red city to its blue city with the Sahara in between, combining a luxury desert camp, a full guided day in Fes, Roman Volubilis, and time in Chefchaouen.",
+    bestFor: [
+      "First-time visitors who want southern landscapes and northern culture in one route",
+      "Travelers starting in Marrakech and continuing north without backtracking",
+      "Couples, families, and friends who prefer a private journey for 2–6 people",
+      "Guests who want the Sahara, Fes, Volubilis, and Chefchaouen in one itinerary",
+    ],
+    route: ["Marrakech", "Ait Ben Haddou", "Dades Valley", "Todra Gorge", "Merzouga", "Fes", "Volubilis", "Chefchaouen"],
+    overnightStops: ["Dades Valley", "Merzouga", "Fes", "Fes", "Chefchaouen"],
+    highlights: [
+      "Cross the High Atlas and visit the earthen ksar of Ait Ben Haddou",
+      "Walk in Todra Gorge before sunset and a luxury camp night at Erg Chebbi",
+      "Travel north through the Ziz Valley, Middle Atlas, cedar country, and Ifrane",
+      "Explore Fes with a local guide and a full day dedicated to the historic medina",
+      "Visit Volubilis before finishing among Chefchaouen's blue streets and Rif scenery",
+    ],
+    quickFacts: {
+      start: "Marrakech (hotel, riad, or airport pickup)",
+      finish: "Chefchaouen, with an optional same-day transfer to Casablanca or Marrakech",
+      totalDistanceKm: "Approximately 1,300 km from Marrakech to Chefchaouen",
+      longestDrivingDay: "Day 3 from Merzouga to Fes (approximately 7–8 hours driving)",
+      availability: "Private tour for groups of 2–6 travelers",
+      accommodationNights: "1 night Dades, 1 luxury desert camp, 2 nights Fes, 1 night Chefchaouen",
+      campCategories: "Luxury tent included: real bed, heating/AC, and private internal bathroom",
+      mealsIncluded: "5 breakfasts and dinners on Nights 1, 2, 3, and 5; Day 4 dinner is at leisure",
+      majorExclusions: "Lunches, drinks, entrance fees, tips, personal expenses, and travel insurance",
+      returnTime: "Tour ends in Chefchaouen on Day 6; optional onward transfer timing is confirmed before booking",
+      customizable: true,
+    },
+    experience: [
+      {
+        heading: "From Marrakech to Chefchaouen, with the Sahara between them",
+        body: [
+          "This route is designed as a south-to-north journey rather than a return tour. It begins with the High Atlas, kasbah country, and the gorges, reaches Erg Chebbi on the second evening, then continues through the Middle Atlas to Fes and the Rif Mountains.",
+          "The sequence gives each part of Morocco enough room to feel distinct: mountain roads and earthen architecture first, desert landscapes next, then the medina culture of Fes, the Roman site of Volubilis, and finally Chefchaouen.",
+        ],
+      },
+      {
+        heading: "A complete Sahara experience early in the journey",
+        body: [
+          "The desert is reached on Day 2 while the trip is still young. After Todra Gorge and the road through Rissani, you continue to Merzouga for the agreed camp transfer, sunset in Erg Chebbi, dinner, and an overnight luxury tent.",
+          "The included tent has a real bed, heating/AC, and a private internal bathroom. Camel access or a 4x4 alternative, as well as any request for a particular camp, is confirmed in your written quote.",
+        ],
+      },
+      {
+        heading: "Two nights in Fes, not a rushed overnight stop",
+        body: [
+          "After the long but scenic drive from Merzouga through the Ziz Valley, Midelt, cedar country, and Ifrane, you spend two nights in Fes. Day 4 is reserved for the medina with a local guide rather than treating the city as a brief transfer point.",
+          "The guided day is planned around the historic gates, viewpoints, religious and educational landmarks visible to visitors, artisan quarters, souks, and the traditional tanneries. Entrance fees and personal purchases remain separate unless listed in the final quote.",
+        ],
+      },
+      {
+        heading: "A cultural finish through Volubilis and the Rif",
+        body: [
+          "Day 5 leaves Fes for the archaeological landscape of Volubilis before continuing into the greener Rif Mountains. You reach Chefchaouen with time for an evening walk and stay overnight inside or near the medina.",
+          "The final morning is intentionally light, leaving time for the blue lanes, Plaza Uta el-Hammam, local shops, or the Spanish Mosque viewpoint. The tour ends in Chefchaouen, with an optional same-day transfer to Casablanca or Marrakech arranged when required.",
+        ],
+      },
+    ],
+    itinerary: [
+      {
+        day: "Day 1",
+        title: "Marrakech, Ait Ben Haddou, and Dades Valley",
+        description:
+          "Depart Marrakech and cross the High Atlas by the Tizi n'Tichka road, stopping at mountain viewpoints before descending toward Ait Ben Haddou. Continue through the Ouarzazate and Skoura region, then follow the Valley of Roses to Dades Valley for dinner and your first overnight stay.",
+        stops: ["Marrakech", "High Atlas", "Ait Ben Haddou", "Ouarzazate", "Skoura", "Dades Valley"],
+        drivingTime: "Approximately 6–7 hours driving",
+      },
+      {
+        day: "Day 2",
+        title: "Dades Valley, Todra Gorge, and Erg Chebbi",
+        description:
+          "Travel through the Dades landscapes to Tinghir and take time to walk inside Todra Gorge. Continue through oasis towns, Erfoud, and Rissani toward Merzouga. Arrive near Erg Chebbi for the agreed sunset camp transfer, dinner, and a night in the included luxury desert tent.",
+        stops: ["Dades Valley", "Tinghir", "Todra Gorge", "Erfoud", "Rissani", "Merzouga"],
+        drivingTime: "Approximately 5 hours driving",
+      },
+      {
+        day: "Day 3",
+        title: "Merzouga, Ziz Valley, Middle Atlas, and Fes",
+        description:
+          "Begin with sunrise and breakfast before traveling north through the Ziz Valley. Pause around Midelt, continue through Middle Atlas cedar country and Ifrane, and reach Fes in the late afternoon or evening for dinner and your first riad night.",
+        stops: ["Merzouga", "Ziz Valley", "Midelt", "Cedar Forest", "Ifrane", "Fes"],
+        drivingTime: "Approximately 7–8 hours driving",
+      },
+      {
+        day: "Day 4",
+        title: "Full Guided Day in Fes",
+        description:
+          "Meet a local guide for a structured exploration of Fes. The day can include panoramic viewpoints, the Royal Palace gates, the old medina, historic educational landmarks accessible to visitors, artisan workshops, souks, and the traditional tanneries. Return to your riad, with dinner at leisure.",
+        stops: ["Royal Palace gates", "Fes viewpoints", "Old Medina", "Artisan souks", "Tanneries"],
+        drivingTime: "Local transfers and walking only",
+      },
+      {
+        day: "Day 5",
+        title: "Fes, Volubilis, and Chefchaouen",
+        description:
+          "Leave Fes and travel to Volubilis for time among the Roman ruins and surviving mosaics. Continue north through the changing Rif landscape to Chefchaouen. Check into your riad and spend the evening discovering the blue medina at your own pace.",
+        stops: ["Fes", "Volubilis", "Rif Mountains", "Chefchaouen"],
+        drivingTime: "Approximately 4 hours driving",
+      },
+      {
+        day: "Day 6",
+        title: "Chefchaouen Morning and Tour End",
+        description:
+          "Use the morning for Chefchaouen's blue lanes, Plaza Uta el-Hammam, artisan shops, or the Spanish Mosque viewpoint. The tour ends in Chefchaouen. If requested in advance, continue the same day by private transfer to Casablanca or Marrakech.",
+        stops: ["Blue Medina", "Plaza Uta el-Hammam", "Spanish Mosque viewpoint", "Chefchaouen"],
+        drivingTime: "No scheduled driving unless an onward transfer is requested",
+      },
+    ],
+    included: [
+      "Private air-conditioned transportation for the six-day itinerary",
+      "Professional local driver experienced with the complete route",
+      "Five nights of accommodation: Dades, Erg Chebbi, Fes (2), and Chefchaouen",
+      "Luxury desert tent with a real bed, heating/AC, and private internal bathroom",
+      "Five breakfasts and dinners on Nights 1, 2, 3, and 5",
+      "Local guide for the full Fes medina day",
+      "Hotel, riad, or airport pickup in Marrakech",
+      "Optional same-day private transfer from Chefchaouen to Casablanca or Marrakech",
+    ],
+    excluded: [
+      "Lunches and drinks",
+      "Dinner on Day 4 in Fes",
+      "Entrance fees at monuments, museums, and Volubilis",
+      "Tips for the driver and local guide",
+      "Personal expenses and travel insurance",
+      "Activities or route changes not confirmed in the written quote",
+    ],
+    priceTiers: [
+      { minPeople: 2, maxPeople: 2, pricePerPerson: 990 },
+      { minPeople: 3, maxPeople: 3, pricePerPerson: 800 },
+      { minPeople: 4, maxPeople: 4, pricePerPerson: 700 },
+      { minPeople: 5, maxPeople: 5, pricePerPerson: 630 },
+      { minPeople: 6, maxPeople: 6, pricePerPerson: 580 },
+    ],
+    faqs: [
+      {
+        question: "Is six days enough for the Sahara, Fes, and Chefchaouen?",
+        answer:
+          "Yes, provided you are comfortable with an active private itinerary. The route includes one Dades night, one desert-camp night, two nights in Fes with a full guided day, and one Chefchaouen night with time there on Day 6.",
+      },
+      {
+        question: "How much driving should we expect?",
+        answer:
+          "The longest leg is Merzouga to Fes on Day 3 at approximately 7 to 8 hours of pure driving. Days 1 and 2 are also substantial road-trip days, while Day 4 has only local transfers and Day 6 has no scheduled drive unless you request an onward transfer.",
+      },
+      {
+        question: "Where do we stay each night?",
+        answer:
+          "Night 1 is in Dades Valley, Night 2 is at the included luxury Erg Chebbi camp, Nights 3 and 4 are in Fes, and Night 5 is in Chefchaouen. Specific properties are confirmed with availability before booking.",
+      },
+      {
+        question: "Is the guided Fes day included?",
+        answer:
+          "Yes. A local guide is included for Day 4 in Fes. Entrance fees, lunch, personal purchases, and guide tips are not included unless your written quote says otherwise.",
+      },
+      {
+        question: "Does the price include Volubilis entrance fees?",
+        answer:
+          "No. The route and transport to Volubilis are included, but entrance fees are paid separately at the site unless added to your final quote.",
+      },
+      {
+        question: "What happens after the tour ends in Chefchaouen?",
+        answer:
+          "You can remain in Chefchaouen, or request the included same-day private transfer to Casablanca or Marrakech. Confirm the destination before booking so the final day's timing can be planned safely.",
+      },
+      {
+        question: "What group sizes can book this tour?",
+        answer:
+          "This published private tour is available only for groups of 2 to 6 travelers. The per-person price is shown separately for each exact group size.",
+      },
+      {
+        question: "What type of desert camp is included?",
+        answer:
+          "The normal package includes a luxury tent with a real bed, heating/AC, and a private internal bathroom. If you request a particular named camp, any price difference is itemized before booking.",
+      },
+    ],
+    relatedTourSlugs: [
+      "3-day-marrakech-to-fes-desert-tour",
+      "3-day-marrakech-to-merzouga-desert-tour",
+    ],
+    seo: {
+      title: "6-Day Marrakech to Chefchaouen Tour via Sahara & Fes",
+      description:
+        "Private 6-day Marrakech to Chefchaouen desert tour via Ait Ben Haddou, Dades, Erg Chebbi, Fes, Volubilis, and the Rif Mountains for groups of 2–6.",
     },
   },
 ];
@@ -885,7 +1088,9 @@ export function getRelatedTours(slug: string) {
 }
 
 export function getPriceForGroup(tour: Tour, people: number) {
-  const groupSize = Math.max(2, people);
+  const groupSize = tour.maximumGroupSize
+    ? Math.min(tour.maximumGroupSize, Math.max(2, people))
+    : Math.max(2, people);
   const tier = tour.priceTiers.find(
     (priceTier) =>
       groupSize >= priceTier.minPeople &&

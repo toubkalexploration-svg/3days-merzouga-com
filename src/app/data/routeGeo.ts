@@ -10,7 +10,12 @@ export const placeCoordinates: Record<string, { lat: number; lng: number }> = {
   "Todra Gorge": { lat: 31.51, lng: -5.53 },
   Merzouga: { lat: 31.1, lng: -4.01 },
   "Draa Valley": { lat: 30.7, lng: -6.45 },
+  Zagora: { lat: 30.33, lng: -5.84 },
+  Tazarine: { lat: 30.77, lng: -5.55 },
+  Alnif: { lat: 31.11, lng: -5.17 },
   Fes: { lat: 34.04, lng: -5.0 },
+  Volubilis: { lat: 34.07, lng: -5.55 },
+  Chefchaouen: { lat: 35.17, lng: -5.27 },
 };
 
 // Approximate driving distances (km) between consecutive stops, keys sorted alphabetically.
@@ -23,7 +28,15 @@ const roadDistances: Record<string, number> = {
   "Dades Valley|Todra Gorge": 55,
   "Merzouga|Todra Gorge": 200,
   "Fes|Merzouga": 470,
+  "Fes|Volubilis": 85,
+  "Chefchaouen|Volubilis": 165,
   "Draa Valley|Merzouga": 265,
+  "Draa Valley|Zagora": 95,
+  "Marrakech|Zagora": 350,
+  "Merzouga|Zagora": 305,
+  "Tazarine|Zagora": 100,
+  "Alnif|Tazarine": 65,
+  "Alnif|Merzouga": 145,
   "Merzouga|Ouarzazate": 360,
   "Marrakech|Merzouga": 560,
   "Marrakech|Skoura": 235,
@@ -31,7 +44,7 @@ const roadDistances: Record<string, number> = {
 };
 
 // Fixed map bounds covering southern/central Morocco used by every tour.
-const bounds = { latMin: 30.5, latMax: 34.3, lngMin: -8.25, lngMax: -3.55 };
+const bounds = { latMin: 30.3, latMax: 35.4, lngMin: -8.25, lngMax: -3.55 };
 
 function haversineKm(a: { lat: number; lng: number }, b: { lat: number; lng: number }) {
   const toRad = (value: number) => (value * Math.PI) / 180;

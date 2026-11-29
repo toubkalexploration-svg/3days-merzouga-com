@@ -50,6 +50,7 @@ export function Header() {
               width={72}
               height={88}
               priority
+              unoptimized
               className="h-9 w-8 object-contain"
             />
           </span>

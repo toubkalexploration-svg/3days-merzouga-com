@@ -1,20 +1,27 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { contactEmail } from "../data/contact";
+import { contactEmail, createWhatsAppUrl } from "../data/contact";
 import type { Tour } from "../data/tours";
 import { getPriceForGroup } from "../data/tours";
-import { trackBookingSubmit } from "../lib/analytics";
+import { trackInquiryPrepared } from "../lib/analytics";
 
 type BookingWidgetProps = {
   tour: Tour;
+  idPrefix?: string;
 };
 
-export function BookingWidget({ tour }: BookingWidgetProps) {
+export function BookingWidget({ tour, idPrefix = "booking" }: BookingWidgetProps) {
   const [peopleInput, setPeopleInput] = useState("2");
-  const people = useMemo(() => Math.max(2, Number.parseInt(peopleInput, 10) || 2), [peopleInput]);
+  const people = useMemo(() => {
+    const parsed = Math.max(2, Number.parseInt(peopleInput, 10) || 2);
+    return tour.maximumGroupSize ? Math.min(parsed, tour.maximumGroupSize) : parsed;
+  }, [peopleInput, tour.maximumGroupSize]);
   const tier = useMemo(() => getPriceForGroup(tour, people), [people, tour]);
   const total = tier.pricePerPerson * people;
+  const whatsappUrl = createWhatsAppUrl(
+    `Hello 3 Days Merzouga, I am interested in the ${tour.title} for ${people} travelers. Please confirm availability and the final quote.`,
+  );
 
   function updatePeopleInput(value: string) {
     const digits = value.replace(/\D/g, "");
@@ -24,12 +31,13 @@ export function BookingWidget({ tour }: BookingWidgetProps) {
       return;
     }
 
-    setPeopleInput(String(Math.max(2, Number.parseInt(digits, 10))));
+    const parsed = Math.max(2, Number.parseInt(digits, 10));
+    setPeopleInput(String(tour.maximumGroupSize ? Math.min(parsed, tour.maximumGroupSize) : parsed));
   }
 
   function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    trackBookingSubmit(tour.title, total, people);
+    trackInquiryPrepared(tour.title, total, people);
 
     const formData = new FormData(event.currentTarget);
     const subject = `Desert Tour Booking Request: ${tour.title} (${people} travelers)`;
@@ -41,7 +49,7 @@ export function BookingWidget({ tour }: BookingWidgetProps) {
       `Travelers: ${people}`,
       `Estimated total: EUR ${total} (EUR ${tier.pricePerPerson} per person)`,
       `Preferred date: ${formData.get("Date") || "To be confirmed"}`,
-      `Camp preference: ${formData.get("Camp preference") || "Not specified"}`,
+      `Camp request: ${formData.get("Camp preference") || "Included luxury camp"}`,
       `Pickup location: ${formData.get("Pickup location") || "To be confirmed"}`,
       "",
       `Full name: ${formData.get("Name") || ""}`,
@@ -70,12 +78,12 @@ export function BookingWidget({ tour }: BookingWidgetProps) {
         onSubmit={handleSubmit}
       >
         <div className="grid gap-2">
-          <label htmlFor="people" className="text-sm font-bold text-slate-800">
-            Number of travelers (private group)
+          <label htmlFor={`${idPrefix}-people`} className="text-sm font-bold text-slate-800">
+            Number of travelers (private group{tour.maximumGroupSize ? `, 2–${tour.maximumGroupSize}` : ""})
           </label>
           <div className="grid gap-3 rounded-xl border border-stone-200 bg-white p-2 shadow-inner sm:grid-cols-[1fr_auto] sm:items-center">
             <input
-              id="people"
+              id={`${idPrefix}-people`}
               name="People"
               type="text"
               inputMode="numeric"
@@ -153,15 +161,15 @@ export function BookingWidget({ tour }: BookingWidgetProps) {
             />
           </label>
           <label className="grid gap-2 text-sm font-bold text-slate-800">
-            Camp preference
+            Camp request
             <select
               name="Camp preference"
-              defaultValue="Standard camp"
-              className="min-h-12 rounded-lg border border-stone-200 bg-white px-4 text-[#132028] outline-none ring-[#e8b86f] transition focus:border-[#b8793c] focus:ring-2"
+              defaultValue="Included luxury camp"
+              className="min-h-12 appearance-none rounded-lg border border-stone-200 bg-white bg-[linear-gradient(45deg,transparent_50%,#64748b_50%),linear-gradient(135deg,#64748b_50%,transparent_50%)] bg-[position:calc(100%-18px)_52%,calc(100%-13px)_52%] bg-[size:5px_5px,5px_5px] bg-no-repeat px-4 pr-10 text-[#132028] outline-none ring-[#e8b86f] transition focus:border-[#b8793c] focus:ring-2"
             >
-              <option>Standard camp</option>
-              <option>Luxury ensuite camp</option>
-              <option>Not sure yet (advise me)</option>
+              <option>Included luxury camp</option>
+              <option>I have a specific camp in mind</option>
+              <option>Please advise me</option>
             </select>
           </label>
         </div>
@@ -180,12 +188,28 @@ export function BookingWidget({ tour }: BookingWidgetProps) {
           type="submit"
           className="min-h-12 rounded-full bg-[#b8793c] px-6 font-black text-white shadow-md transition hover:-translate-y-0.5 hover:bg-[#96612f] hover:shadow-lg"
         >
-          Send Desert Tour Request
+          Prepare Email Enquiry
         </button>
 
+        <a
+          href={whatsappUrl}
+          className="inline-flex min-h-12 items-center justify-center rounded-full border border-[#1f9d55] bg-white px-6 text-center font-black text-[#147a41] transition hover:bg-[#f0fff6]"
+        >
+          Ask for This Tour on WhatsApp
+        </a>
+
         <p className="text-center text-xs leading-5 text-slate-600">
-          This prepares your tour inquiry and opens your email application. We verify vehicle availability, hotel/camp space, and confirm exact pickup details before any payment is requested.
+          This prepares an enquiry in your email application; it does not send automatically or confirm a booking. We verify availability, accommodation, inclusions, and the final price before requesting payment.
         </p>
+
+        <div className="rounded-xl bg-slate-50 p-4 text-sm text-slate-700">
+          <p className="font-black text-slate-900">What happens next</p>
+          <ol className="mt-2 space-y-2 leading-6">
+            <li>We review your date, group size, route, and any specific camp request.</li>
+            <li>We send a written quote with confirmed availability and inclusions.</li>
+            <li>Your booking is secured only after you accept the terms and complete the agreed payment.</li>
+          </ol>
+        </div>
       </form>
     </div>
   );

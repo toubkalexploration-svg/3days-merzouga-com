@@ -144,7 +144,7 @@ export default function AboutPage() {
             </li>
             <li className="flex items-start gap-2">
               <span className="font-bold text-brand-terracotta">&bull;</span>
-              <span>Camp category preferences (standard Berber camp vs. luxury ensuite tent).</span>
+              <span>The included luxury tent and any request for a specific preferred camp.</span>
             </li>
             <li className="flex items-start gap-2">
               <span className="font-bold text-brand-terracotta">&bull;</span>

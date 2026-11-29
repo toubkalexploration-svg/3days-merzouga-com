@@ -115,6 +115,18 @@ details[open] summary::after {
   background: linear-gradient(135deg, var(--brand-slate), var(--brand-slate-light));
 }
 
+.tour-editorial h1,
+.tour-editorial h2,
+.tour-editorial h3 {
+  font-family: Georgia, "Times New Roman", serif;
+  letter-spacing: -0.025em;
+}
+
+.tour-editorial p,
+.tour-editorial li {
+  text-wrap: pretty;
+}
+
 ::-webkit-scrollbar {
   height: 8px;
   width: 8px;

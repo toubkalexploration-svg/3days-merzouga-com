@@ -27,7 +27,7 @@ export function SecureMailtoForm({ children, className }: SecureMailtoFormProps)
       `Tour: ${tour}`,
       `Travelers: ${formData.get("Travelers") || "Not specified"}`,
       `Pickup location: ${formData.get("Pickup location") || "To be confirmed"}`,
-      `Camp preference: ${formData.get("Camp preference") || "Not specified"}`,
+      `Camp request: ${formData.get("Camp preference") || "Included luxury camp"}`,
       "",
       "Tour request and questions:",
       `${formData.get("Message") || "None"}`,

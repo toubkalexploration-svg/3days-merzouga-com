@@ -78,7 +78,6 @@ export function TourCard({
               className="inline-flex items-center justify-center gap-1 rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-slate-800 transition-all duration-200 hover:border-brand-terracotta hover:bg-brand-terracotta hover:text-white"
             >
               <span>View tour</span>
-              <span aria-hidden="true">&rarr;</span>
             </Link>
           </div>
         </div>
