@@ -3,13 +3,13 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BookingWidget } from "../../components/BookingWidget";
+import { DesktopBookingDock } from "../../components/DesktopBookingDock";
 import { Header } from "../../components/Header";
 import { JsonLd } from "../../components/JsonLd";
 import { SectionHeading } from "../../components/SectionHeading";
-import { TourImageSlider } from "../../components/TourImageSlider";
 import { TourRouteMap } from "../../components/TourRouteMap";
 import { blogPosts } from "../../data/blog";
-import { contactWhatsAppUrl } from "../../data/contact";
+import { createWhatsAppUrl } from "../../data/contact";
 import { siteName } from "../../data/site";
 import { getRelatedTours, getTourBySlug, siteUrl, tours } from "../../data/tours";
 
@@ -40,7 +40,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   }
 
   return {
-    title: `${tour.seo.title} | 3 Days Merzouga`,
+    title: tour.seo.title,
     description: tour.seo.description,
     alternates: {
       canonical: `/tours/${tour.slug}`,
@@ -71,6 +71,9 @@ export default async function TourPage({ params }: PageProps) {
   }
 
   const relatedTours = getRelatedTours(tour.slug);
+  const tourWhatsAppUrl = createWhatsAppUrl(
+    `Hello 3 Days Merzouga, I am interested in the ${tour.title}. Please send me availability and a quote.`,
+  );
   const relatedGuides = blogPosts
     .filter((post) => post.primaryTourSlug === tour.slug || post.slug.includes("merzouga"))
     .slice(0, 4);
@@ -83,7 +86,7 @@ export default async function TourPage({ params }: PageProps) {
       name: tour.title,
       description: `${tour.summary} ${tour.positioning}`,
       url: `${siteUrl}/tours/${tour.slug}`,
-      image: tour.gallery.map((image) => image.src),
+      image: tour.heroImage,
       itinerary: tour.route.join(" - "),
       offers: tour.priceTiers.map((tier) => ({
         "@type": "Offer",
@@ -110,9 +113,10 @@ export default async function TourPage({ params }: PageProps) {
   ];
 
   return (
-    <main>
+    <main className="tour-editorial">
       <JsonLd data={schema} />
       <Header />
+      <DesktopBookingDock tour={tour} />
 
       {/* 1. Clear H1 and short value proposition */}
       <section className="relative isolate min-h-[64svh] overflow-hidden bg-[#132028] text-white">
@@ -132,7 +136,7 @@ export default async function TourPage({ params }: PageProps) {
               &larr; Back to all tours
             </Link>
             <p className="mt-4 text-xs font-black uppercase tracking-[0.24em] text-[#e8b86f]">
-              {tour.duration} &bull; Private Tour
+              Private tour &bull; {tour.duration} &bull; {tour.departureCity} to {tour.endingCity}
             </p>
             <h1 className="mt-3 text-3xl font-black leading-tight tracking-tight sm:text-5xl lg:text-6xl">
               {tour.title}
@@ -155,6 +159,52 @@ export default async function TourPage({ params }: PageProps) {
               </a>
             </div>
           </div>
+        </div>
+      </section>
+
+      <nav className="sticky top-0 z-30 border-y border-slate-200 bg-white/95 px-4 shadow-sm backdrop-blur" aria-label="Tour page sections">
+        <div className="mx-auto flex max-w-7xl gap-6 overflow-x-auto py-3 text-sm font-bold text-slate-700 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          <a href="#overview" className="whitespace-nowrap hover:text-brand-terracotta">Overview</a>
+          <a href="#itinerary" className="whitespace-nowrap hover:text-brand-terracotta">Itinerary</a>
+          <a href="#route-map" className="whitespace-nowrap hover:text-brand-terracotta">Route map</a>
+          <a href="#inclusions" className="whitespace-nowrap hover:text-brand-terracotta">Inclusions</a>
+          <a href="#faq" className="whitespace-nowrap hover:text-brand-terracotta">FAQ</a>
+          <a href="#booking" className="whitespace-nowrap text-brand-terracotta">Prices &amp; enquiry</a>
+        </div>
+      </nav>
+
+      <section className="border-b border-slate-200 bg-white px-4 py-10 sm:px-6 lg:px-8" aria-labelledby="quick-answer-title">
+        <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[1.25fr_0.75fr] lg:items-center">
+          <div>
+            <p className="text-sm font-black uppercase tracking-[0.18em] text-brand-terracotta">Quick answer</p>
+            <h2 id="quick-answer-title" className="mt-2 text-2xl font-black text-slate-950 sm:text-3xl">
+              The essential details, before you read the full itinerary.
+            </h2>
+            <p className="mt-4 max-w-3xl text-base leading-8 text-slate-700">
+              {tour.summary} This is a private tour for a minimum of two travelers. Prices are per person and depend on group size; submitting an enquiry does not confirm a booking.
+            </p>
+          </div>
+          <div className="rounded-2xl bg-[#132028] p-6 text-white shadow-lg">
+            <p className="text-sm font-bold text-white/65">Starting price</p>
+            <p className="mt-1 text-4xl font-black text-[#e8b86f]">&euro;{tour.startingPrice}</p>
+            <p className="mt-1 text-sm text-white/75">per person, {tour.startingPriceCondition}</p>
+            <a href="#booking" className="mt-5 inline-flex min-h-11 items-center justify-center rounded-full bg-white px-5 text-sm font-black text-slate-950">
+              Check your group price
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section className="border-b border-slate-200 bg-[#f8f4eb] px-4 py-6 sm:px-6 lg:px-8" aria-label="Tour route sequence">
+        <div className="mx-auto max-w-7xl overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          <ol className="flex min-w-max items-center gap-3 text-sm font-bold text-slate-800">
+            {tour.route.map((stop, index) => (
+              <li key={`${stop}-${index}`} className="flex items-center gap-3">
+                {index > 0 ? <span className="h-px w-8 bg-brand-terracotta/50" aria-hidden="true" /> : null}
+                <span className="rounded-full border border-brand-terracotta/25 bg-white px-4 py-2">{stop}</span>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 
@@ -183,7 +233,7 @@ export default async function TourPage({ params }: PageProps) {
               <p className="mt-1 text-sm font-bold text-slate-900">{tour.quickFacts.accommodationNights}</p>
             </div>
             <div className="rounded-xl border border-slate-200 bg-white p-4">
-              <p className="text-[11px] font-black uppercase tracking-wider text-brand-terracotta">Camp Category</p>
+              <p className="text-[11px] font-black uppercase tracking-wider text-brand-terracotta">Included Camp</p>
               <p className="mt-1 text-sm font-bold text-slate-900">{tour.quickFacts.campCategories}</p>
             </div>
             <div className="rounded-xl border border-slate-200 bg-white p-4">
@@ -223,7 +273,7 @@ export default async function TourPage({ params }: PageProps) {
                 Estimate price &amp; book
               </a>
               <a
-                href={contactWhatsAppUrl}
+                href={tourWhatsAppUrl}
                 className="inline-flex items-center justify-center rounded-xl border border-slate-300 bg-white px-5 py-3.5 text-center text-sm font-bold text-slate-800 transition hover:border-brand-terracotta hover:text-brand-terracotta"
               >
                 Ask on WhatsApp
@@ -233,8 +283,23 @@ export default async function TourPage({ params }: PageProps) {
         </div>
       </section>
 
+      <section className="bg-[#132028] px-4 py-14 text-white sm:px-6 lg:px-8" aria-labelledby="highlights-title">
+        <div className="mx-auto max-w-7xl">
+          <p className="text-sm font-black uppercase tracking-[0.18em] text-[#e8b86f]">Tour highlights</p>
+          <h2 id="highlights-title" className="mt-2 max-w-3xl text-3xl font-black sm:text-4xl">What makes this route worth the journey.</h2>
+          <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+            {tour.highlights.map((highlight) => (
+              <div key={highlight} className="rounded-2xl border border-white/10 bg-white/[0.06] p-5">
+                <span className="block h-1 w-10 rounded-full bg-[#e8b86f]" aria-hidden="true" />
+                <p className="mt-4 text-base font-bold leading-7 text-white/90">{highlight}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* 5. Honest tour description */}
-      <section className="px-4 py-12 sm:px-6 lg:px-8">
+      <section className="px-4 py-12 sm:px-6 lg:px-8" id="overview">
         <div className="mx-auto max-w-4xl">
           <SectionHeading eyebrow="Tour Overview" title={`${tour.shortTitle}: What to know before you travel.`}>
             <p>{tour.summary}</p>
@@ -255,11 +320,6 @@ export default async function TourPage({ params }: PageProps) {
         </div>
       </section>
 
-      {/* Gallery */}
-      <section className="px-4 py-8 sm:px-6 lg:px-8" id="gallery">
-        <TourImageSlider title={tour.title} images={tour.gallery} />
-      </section>
-
       {/* 6. Detailed day-by-day itinerary */}
       <section className="bg-slate-50 px-4 py-16 sm:px-6 lg:px-8" id="itinerary">
         <div className="mx-auto max-w-7xl">
@@ -277,11 +337,10 @@ export default async function TourPage({ params }: PageProps) {
               >
                 <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
                   <div className="flex items-center gap-3">
-                    <span className="grid h-9 w-9 place-items-center rounded-lg bg-brand-terracotta text-xs font-black text-white">
-                      0{index + 1}
+                    <span className="grid min-h-9 min-w-16 place-items-center rounded-lg bg-brand-terracotta px-2 text-xs font-black text-white">
+                      Day {index + 1}
                     </span>
                     <div>
-                      <p className="text-xs font-black uppercase tracking-wider text-brand-terracotta">{day.day}</p>
                       <h2 className="text-xl font-black text-slate-900">{day.title}</h2>
                     </div>
                   </div>
@@ -360,24 +419,24 @@ export default async function TourPage({ params }: PageProps) {
       {/* 9. Accommodation and camp options */}
       <section className="bg-slate-50 px-4 py-16 sm:px-6 lg:px-8" id="accommodation">
         <div className="mx-auto max-w-4xl">
-          <SectionHeading eyebrow="Overnight stays" title="Camp categories and hotel standards.">
+          <SectionHeading eyebrow="Overnight stays" title="Luxury desert accommodation is included.">
             <p>
-              We provide transparent choices between traditional standard Berber camps and luxury desert camps.
+              Every normal tour package includes a luxury tent with a real bed, heating/AC, and a private internal bathroom. We confirm the selected camp and room arrangement in writing.
             </p>
           </SectionHeading>
           <div className="mt-8 grid gap-6 sm:grid-cols-2">
             <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-              <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-bold text-slate-800">Option A</span>
-              <h2 className="mt-3 text-lg font-black text-slate-900">Standard Desert Camp</h2>
+              <span className="rounded-full bg-green-100 px-3 py-1 text-xs font-bold text-green-900">Included in the normal price</span>
+              <h2 className="mt-3 text-lg font-black text-slate-900">Luxury Ensuite Desert Camp</h2>
               <p className="mt-2 text-sm leading-6 text-slate-700">
-                Authentic Berber tent accommodation with raised mattresses, warm bedding, dinner, communal campfire, traditional music, and shared sanitary facilities. Genuine desert atmosphere.
+                Your tent includes a real bed, heating/AC, and a private bathroom inside the tent. Dinner and breakfast are included with the camp night.
               </p>
             </div>
             <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-              <span className="rounded-full bg-amber-100 px-3 py-1 text-xs font-bold text-amber-900">Option B &bull; Upgrade</span>
-              <h2 className="mt-3 text-lg font-black text-slate-900">Luxury Ensuite Camp</h2>
+              <span className="rounded-full bg-amber-100 px-3 py-1 text-xs font-bold text-amber-900">Specific camp request</span>
+              <h2 className="mt-3 text-lg font-black text-slate-900">Your Preferred Camp</h2>
               <p className="mt-2 text-sm leading-6 text-slate-700">
-                Spacious private canvas suites with real beds, premium linens, private ensuite bathroom with shower and flush toilet, and a quieter location set deeper in the Erg Chebbi dunes.
+                Already have a camp in mind? Send us its name. We check availability and include any difference from the normal package as a clearly itemized upgrade in your quote.
               </p>
             </div>
           </div>
@@ -467,13 +526,13 @@ export default async function TourPage({ params }: PageProps) {
             <div className="mt-6 rounded-2xl border border-orange-200 bg-orange-50/60 p-6 sm:p-8">
               <h2 className="text-xl font-black text-slate-900">Comparing 3-Day vs 4-Day Merzouga Tours</h2>
               <p className="mt-2 leading-7 text-slate-700">
-                The 3-day round trip is the classic choice if your schedule is tight. The 4-day tour adds a full rest and discovery day in Merzouga, though the final return day to Marrakech remains a direct 8–9 hour drive.
+                The 3-day round trip is the classic compact route. The 4-day circuit travels through the Draa Valley and Zagora, crosses the Anti-Atlas to Merzouga, and returns through Todra, Dades, and Ait Ben Haddou.
               </p>
               <Link
                 href="/tours/4-day-marrakech-to-merzouga-desert-tour"
                 className="mt-4 inline-flex items-center text-sm font-black text-brand-terracotta underline decoration-brand-terracotta/40 underline-offset-4 hover:decoration-brand-terracotta"
               >
-                Compare the 3-day and 4-day Merzouga tours &rarr;
+                Compare the 3-day and 4-day Merzouga tours
               </Link>
             </div>
           )}
@@ -482,13 +541,13 @@ export default async function TourPage({ params }: PageProps) {
             <div className="mt-6 rounded-2xl border border-orange-200 bg-orange-50/60 p-6 sm:p-8">
               <h2 className="text-xl font-black text-slate-900">Comparing 4-Day vs 3-Day Merzouga Tours</h2>
               <p className="mt-2 leading-7 text-slate-700">
-                The main benefit of the 4-day tour is more time in Merzouga — not a shorter return drive. Day 4 is a direct return to Marrakech (approx. 8–9 hours). If you only have three days, the classic 3-day tour covers the same core sights with one less night.
+                The 4-day tour is a broader circular itinerary through Zagora and the Anti-Atlas, with nights in Zagora, Erg Chebbi, and Dades. The 3-day option is more direct and better suited to a tighter schedule.
               </p>
               <Link
                 href="/tours/3-day-marrakech-to-merzouga-desert-tour"
                 className="mt-4 inline-flex items-center text-sm font-black text-brand-terracotta underline decoration-brand-terracotta/40 underline-offset-4 hover:decoration-brand-terracotta"
               >
-                Compare the 3-day and 4-day Merzouga tours &rarr;
+                Compare the 3-day and 4-day Merzouga tours
               </Link>
             </div>
           )}
@@ -511,7 +570,7 @@ export default async function TourPage({ params }: PageProps) {
                   href={`/tours/${related.slug}`}
                   className="mt-5 inline-flex items-center text-sm font-black text-slate-900 transition hover:text-brand-terracotta"
                 >
-                  Explore {related.shortTitle} &rarr;
+                  Explore {related.shortTitle}
                 </Link>
               </div>
             ))}
@@ -542,7 +601,7 @@ export default async function TourPage({ params }: PageProps) {
               </div>
             </div>
           </div>
-          <BookingWidget tour={tour} />
+          <BookingWidget tour={tour} idPrefix="inline-booking" />
         </div>
       </section>
     </main>

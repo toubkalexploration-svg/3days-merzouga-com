@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     template: "%s | 3 Days Merzouga",
   },
   description:
-    "Book Marrakech to Merzouga desert tours with local specialists. Compare 3-day and 4-day Sahara itineraries, Erg Chebbi camel treks, Dades Valley, Todra Gorge, private transport, and desert camps.",
+    "Book private Morocco desert tours from Marrakech, including 3-day and 4-day Merzouga itineraries and a 6-day Sahara journey to Fes and Chefchaouen.",
   applicationName: "3 Days Merzouga",
   icons: {
     icon: [{ url: "/favicon.png", type: "image/png", sizes: "192x192" }],

@@ -48,6 +48,22 @@ export const photos = {
     src: cloudinaryImage("12151785-89f0-4bbc-b592-72db7db6c34a_uj1pvw.jpg"),
     alt: "Group riding camels through the golden Sahara dunes near Merzouga",
   },
+  fourDayTourHero: {
+    src: cloudinaryImage("IMG_9613_fxxvlj"),
+    alt: "Southern Morocco landscape on the four-day Marrakech to Merzouga desert circuit",
+  },
+  threeDayMarrakechHero: {
+    src: cloudinaryImage("64e8c9b9-e089-45e8-9b04-b7266ed40bc8_vcqfzq"),
+    alt: "Sahara desert experience on the three-day Marrakech to Merzouga round trip",
+  },
+  threeDayFesHero: {
+    src: cloudinaryImage("aa381700-80dc-4b5e-a85f-bfd3b457bf47_w0rywp"),
+    alt: "Southern Morocco scenery on the three-day Marrakech to Fes desert tour",
+  },
+  sixDayChefchaouenHero: {
+    src: cloudinaryImage("4bcdaed1-d1da-4d76-97b2-1c06dd03a2ec_ivxpw5"),
+    alt: "Chefchaouen blue medina on a six-day private tour from Marrakech via the Sahara and Fes",
+  },
 } satisfies Record<string, SiteImage>;
 
 export const defaultOgImage = cloudinaryUrl(
@@ -112,7 +128,7 @@ export const trustProfile: TrustArchitecture = {
     {
       title: "Marrakech, Fes & Merzouga routes",
       description:
-        "We keep our focus strictly on the classic southern routes: 3-day round trips, 4-day immersive Sahara stays, and one-way Marrakech-to-Fes crossings.",
+        "We focus on the classic southern routes: 3-day Merzouga round trips, a 4-day Zagora and Erg Chebbi circuit, and one-way Marrakech-to-Fes crossings.",
     },
     {
       title: "Local road & mountain knowledge",
@@ -125,9 +141,9 @@ export const trustProfile: TrustArchitecture = {
         "Every published tour is operated privately for your party, allowing personalized pacing, spontaneous photo stops, and family-friendly schedules.",
     },
     {
-      title: "Camp & accommodation options",
+      title: "Luxury camp included",
       description:
-        "We clearly distinguish between traditional standard Berber camps and luxury camps with private ensuite facilities so expectations match reality.",
+        "The normal tour price includes a luxury tent with a real bed, heating/AC, and a private internal bathroom. Specific camp requests are quoted separately when needed.",
     },
     {
       title: "Direct pre-departure communication",

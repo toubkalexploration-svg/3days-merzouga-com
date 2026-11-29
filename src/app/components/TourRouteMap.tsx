@@ -93,7 +93,7 @@ export function TourRouteMap({ route, duration, overnightStops = [] }: TourRoute
           const subY = labelBelow ? labelY + 15 : labelY + 15;
 
           return (
-            <g key={point.name}>
+            <g key={`${point.name}-${index}`}>
               {isStart ? (
                 <g>
                   <circle cx={point.x} cy={point.y} r="9" fill="#132028" />

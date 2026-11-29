@@ -9,16 +9,16 @@ import { defaultOgImage, photos, siteName } from "../data/site";
 import { siteUrl, tours } from "../data/tours";
 
 export const metadata: Metadata = {
-  title: "Marrakech to Merzouga Desert Tours | 3 Days Merzouga",
+  title: "Private Morocco Desert Tours from Marrakech",
   description:
-    "Compare Marrakech to Merzouga desert tours: 3-day Marrakech to Fes route, classic 3-day Marrakech to Merzouga round trip, and slower 4-day Erg Chebbi desert adventure.",
+    "Compare private Marrakech desert tours: a 3-day Marrakech to Fes route, classic 3-day Merzouga round trip, and a 4-day Zagora and Erg Chebbi circuit.",
   alternates: {
     canonical: "/tours",
   },
   openGraph: {
-    title: "Marrakech to Merzouga Desert Tours",
+    title: "Private Morocco Desert Tours from Marrakech",
     description:
-      "Compare Marrakech to Merzouga desert tours, including Marrakech to Fes, 3-day Merzouga, and 4-day Erg Chebbi Sahara routes.",
+      "Compare private Marrakech desert tours, including 3-day and 4-day Merzouga routes and a 6-day Sahara journey through Fes to Chefchaouen.",
     url: `${siteUrl}/tours`,
     siteName,
     type: "website",
@@ -26,9 +26,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Marrakech to Merzouga Desert Tours",
+    title: "Private Morocco Desert Tours from Marrakech",
     description:
-      "Compare Marrakech to Merzouga desert tours with Erg Chebbi camel trekking, Sahara camps, Dades Valley, and Todra Gorge.",
+      "Compare private Morocco desert tours from Marrakech, including Merzouga, Fes, Volubilis, and Chefchaouen itineraries.",
     images: [defaultOgImage],
   },
 };
@@ -37,7 +37,7 @@ export default function ToursPage() {
   const schema = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
-    name: "Marrakech to Merzouga Desert Tours",
+    name: "Private Morocco Desert Tours from Marrakech",
     description:
       "A focused collection of Morocco Sahara tours from Marrakech to Merzouga, Erg Chebbi, Dades Valley, Todra Gorge, and Fes.",
     url: `${siteUrl}/tours`,
@@ -72,7 +72,7 @@ export default function ToursPage() {
               Compare Merzouga desert tours from Marrakech
             </h1>
             <p className="mt-6 max-w-2xl text-base leading-8 text-white/85">
-              Three focused Sahara routes: Marrakech to Fes, the classic 3-day Marrakech to Merzouga desert tour, and a slower 4-day Erg Chebbi adventure with a full discovery day in the dunes.
+              Four private routes: Marrakech to Fes, the classic 3-day Merzouga tour, a varied 4-day Zagora and Erg Chebbi circuit, and a 6-day journey through the Sahara, Fes, Volubilis, and Chefchaouen.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <Link href="#tour-list" className="rounded-full bg-[#b8793c] px-6 py-3 text-center text-sm font-black text-white shadow-md transition hover:-translate-y-0.5 hover:bg-[#96612f]">
@@ -87,7 +87,7 @@ export default function ToursPage() {
             {[
               ["Best for north-bound trips", "Marrakech to Fes via Merzouga"],
               ["Best classic round trip", "3-Day Marrakech to Merzouga"],
-              ["Best relaxed desert pace", "4-Day with Sahara discovery day"],
+              ["Broadest landscape variety", "4-Day Zagora and Merzouga circuit"],
             ].map(([label, value]) => (
               <div key={label} className="bg-[#132028]/85 p-5">
                 <p className="text-[11px] font-black uppercase tracking-[0.18em] text-[#e8b86f]">{label}</p>
@@ -105,7 +105,7 @@ export default function ToursPage() {
               We keep the catalog focused on purpose. Every route is staffed by experienced local drivers with private vehicles, dedicated support, and verified pricing.
             </p>
           </SectionHeading>
-          <div className="mt-10 grid gap-8 lg:grid-cols-3">
+          <div className="mt-10 grid gap-8 lg:grid-cols-2 xl:grid-cols-4">
             {tours.map((tour, index) => (
               <TourCard
                 key={tour.slug}

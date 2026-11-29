@@ -29,6 +29,7 @@ export function Footer() {
               alt="3 Days Merzouga logo"
               width={88}
               height={106}
+              unoptimized
               className="h-16 w-14 object-contain"
             />
             <span>

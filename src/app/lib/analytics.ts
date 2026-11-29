@@ -44,10 +44,10 @@ export function trackTourBookingClick(tourTitle: string, location: string) {
   });
 }
 
-/** Track booking form submission */
-export function trackBookingSubmit(tourTitle: string, estimatedTotal?: number, travelers?: number) {
-  trackEvent("booking_request_submitted", {
-    event_category: "conversion",
+/** Track preparation of a mailto enquiry. This is not a confirmed submission or booking. */
+export function trackInquiryPrepared(tourTitle: string, estimatedTotal?: number, travelers?: number) {
+  trackEvent("email_inquiry_prepared", {
+    event_category: "contact",
     tour_title: tourTitle,
     value: estimatedTotal,
     currency: "EUR",

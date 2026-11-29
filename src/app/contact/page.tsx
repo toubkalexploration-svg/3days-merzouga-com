@@ -161,15 +161,15 @@ export default function ContactPage() {
                 />
               </label>
               <label className="grid gap-2 text-sm font-bold text-white/85">
-                Camp preference
+                Camp request
                 <select
                   name="Camp preference"
-                  defaultValue="Standard camp"
+                  defaultValue="Included luxury camp"
                   className="min-h-12 rounded-lg border border-white/10 bg-white px-4 text-[#132028] outline-none ring-[#e8b86f] transition focus:ring-2"
                 >
-                  <option>Standard camp</option>
-                  <option>Luxury ensuite camp</option>
-                  <option>Not sure yet (advise me)</option>
+                  <option>Included luxury camp</option>
+                  <option>I have a specific camp in mind</option>
+                  <option>Please advise me</option>
                 </select>
               </label>
             </div>

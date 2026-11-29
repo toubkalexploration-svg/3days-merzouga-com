@@ -116,7 +116,7 @@ export const blogPosts: BlogPost[] = [
         heading: "Why we operate this route only as a private tour",
         body: [
           "3 Days Merzouga operates private tours rather than shared departures. Your group travels with a professional team in a comfortable air-conditioned vehicle, without being combined with unrelated travelers. This gives the driver and guests more control over pickup, rest breaks, viewpoints, meals, walking time, and the overall pace of a long route.",
-          "Private travel is especially valuable for families, couples, photographers, friends, and travelers with specific accommodation or dietary needs. It also lets us customize the itinerary: camp category, room preferences, pickup point, return route, additional nights, and the balance between sightseeing and driving can all be discussed before departure.",
+          "Private travel is especially valuable for families, couples, photographers, friends, and travelers with specific accommodation or dietary needs. It also lets us customize the itinerary: a specific camp request, room preferences, pickup point, return route, additional nights, and the balance between sightseeing and driving can all be discussed before departure.",
         ],
       },
       {
@@ -160,7 +160,7 @@ export const blogPosts: BlogPost[] = [
         heading: "Why choose a private tour, and should you upgrade the camp?",
         body: [
           "We operate this route as a private tour, with a dedicated vehicle for your group. That format works well for solo travelers, families, couples, photographers, and anyone who wants flexible stops, professional support, or a calmer pace.",
-          "A standard desert camp is enough for many travelers, but a luxury camp upgrade can be worth it if you care about private bathroom comfort, better bedding, and a quieter camp setting.",
+          "Our normal tour package already includes a luxury desert tent with a real bed, heating/AC, and a private internal bathroom. An additional camp charge applies only when you request a specific property that costs more than the included camp.",
         ],
       },
       {
@@ -201,7 +201,7 @@ export const blogPosts: BlogPost[] = [
         heading: "Autumn: September to November",
         body: [
           "Autumn is the other prime window. The intense summer heat fades through September, and by October and November the desert settles into warm days and cool, clear nights that are excellent for stargazing from camp.",
-          "Autumn is popular, so desert camps and private tours fill up around school holidays and long weekends. If you want a specific camp category or a private vehicle, it helps to confirm your Merzouga tour dates a few weeks ahead.",
+          "Autumn is popular, so desert camps and private tours fill up around school holidays and long weekends. If you want a specific named camp, it helps to confirm your Merzouga tour dates a few weeks ahead.",
         ],
       },
       {
@@ -477,7 +477,7 @@ export const blogPosts: BlogPost[] = [
       {
         heading: "Camp comfort and expectations",
         body: [
-          "Both routes can offer basic and upgraded camps, but Merzouga generally has a wider range because Erg Chebbi is a mature desert destination with many camp styles. You can keep it simple with a standard camp or choose a luxury camp with private bathroom comfort, better bedding, and a quieter setting.",
+          "Merzouga has a broad choice of camps because Erg Chebbi is a mature desert destination. Our normal package already includes a luxury tent with a real bed, heating/AC, and a private internal bathroom. A price supplement applies only if you request a specific camp that costs more.",
           "In Zagora, ask very clearly what the camp setting is like before booking. Some travelers expect large dunes and are disappointed because the landscape is flatter. That is not the camp's fault; it is a mismatch between expectation and geography.",
         ],
       },
@@ -498,7 +498,7 @@ export const blogPosts: BlogPost[] = [
     slug: "3-day-vs-4-day-marrakech-merzouga-tour",
     title: "3-Day vs 4-Day Marrakech to Merzouga Tour: Which Should You Choose?",
     excerpt:
-      "A clear comparison of the 3-day and 4-day Marrakech to Merzouga desert tours, covering driving days, Sahara time, who each suits, and how to choose based on your schedule.",
+      "A practical comparison of the direct 3-day Merzouga route and the broader 4-day circuit through Zagora, the Anti-Atlas, Erg Chebbi, Todra, and Dades.",
     publishedAt: "2026-10-28",
     readingTime: "7 min read",
     primaryTourSlug: "3-day-marrakech-to-merzouga-desert-tour",
@@ -508,21 +508,21 @@ export const blogPosts: BlogPost[] = [
       {
         heading: "The key difference in one sentence",
         body: [
-          "The 3-day tour reaches Merzouga on Day 2 and returns to Marrakech on Day 3. The 4-day tour adds a full day based in Merzouga before that same long return. The route, the stops, and the driving are almost identical — what changes is how much time you spend in the desert itself.",
+          "The 3-day tour is the direct classic route through Dades and Todra to Merzouga. The 4-day tour is a different circuit: it travels south through the Draa Valley and Zagora, crosses the Anti-Atlas to Erg Chebbi, then returns through Todra, Dades, and Ait Ben Haddou.",
         ],
       },
       {
         heading: "What the itineraries actually look like",
         body: [
-          "Both tours begin the same way. Day 1 from Marrakech crosses the High Atlas via Tizi n'Tichka, visits Ait Ben Haddou and Taourirt Kasbah in Ouarzazate, and ends with an overnight in Dades Valley — about 7 hours of driving. Day 2 from Dades Valley heads east through Todra Gorge, continues to Merzouga, and ends with a camel trek and camp night in Erg Chebbi — about 5 hours of driving.",
-          "From there the tours diverge. On the 3-day version, Day 3 is the direct return to Marrakech: a long drive of approximately 8 to 9 hours with scenic stops. On the 4-day version, Day 3 is a free day based in Merzouga — visiting Khamlia, Rissani, nomad areas, or simply relaxing at the dunes. Day 4 is then the same long return to Marrakech.",
+          "The 3-day itinerary spends Night 1 in Dades and Night 2 at Erg Chebbi before a direct return to Marrakech. It is efficient, but Day 3 is a long drive of approximately 8 to 9 hours.",
+          "The 4-day itinerary spends Night 1 in Zagora, Night 2 at Erg Chebbi, and Night 3 in Dades. Day 2 crosses the Anti-Atlas through Tazarine and Alnif; Day 3 returns through Rissani, Todra Gorge, and Dades; Day 4 visits the kasbah route and Ait Ben Haddou before crossing the High Atlas to Marrakech.",
         ],
       },
       {
-        heading: "Is Day 4 really less driving?",
+        heading: "Does four days mean less driving?",
         body: [
-          "This is a common misconception. The 4-day tour does not reduce the total driving — it gives you more time in the desert before the long final day. Day 4 on the 4-day tour is roughly the same 8 to 9 hour return drive as Day 3 on the 3-day tour.",
-          "What changes is how you feel when you board that return journey. On the 3-day tour, you leave the dunes the morning after you arrive. On the 4-day tour, you have had a full discovery day before the drive, so most travelers find the final return more manageable.",
+          "Not necessarily. The four-day circuit covers more territory because it adds the Draa Valley, Zagora, and the Anti-Atlas. It remains an active road trip with six to seven hours of pure driving on the longest days.",
+          "What improves is the shape of the return: instead of driving directly from Merzouga to Marrakech in one long push, you travel through Todra Gorge and sleep in Dades before continuing across the High Atlas the next day.",
         ],
       },
       {
@@ -535,15 +535,15 @@ export const blogPosts: BlogPost[] = [
       {
         heading: "Who the 4-day tour suits",
         body: [
-          "Four days is the better choice for families with young children, who benefit from the rest day in Merzouga and the extra flexibility. It is also strongly recommended for photographers who want sunrise, sunset, and golden-hour opportunities, and for couples who want a genuinely immersive desert stay.",
-          "If you are traveling with anyone who struggles with long car journeys — elderly parents, motion sickness, or very young children — the extra day removes the back-to-back pressure that makes the 3-day itinerary tiring for some groups.",
+          "Four days suits travelers who want a circular route with different scenery each day. The Draa Valley, Zagora, Anti-Atlas, Erg Chebbi, Todra Gorge, Dades, and Ait Ben Haddou create a more varied journey than the direct round trip.",
+          "It is especially appealing to photographers and repeat visitors, but it is not a low-driving itinerary. Families and travelers sensitive to long road days should review the daily driving estimates before choosing it.",
         ],
       },
       {
         heading: "A simple decision guide",
         body: [
           "Choose the 3-day tour if you have a tight schedule, are comfortable with long driving days, or want a focused Sahara experience without extra nights.",
-          "Choose the 4-day tour if you are traveling with children or older travelers, want real time in the desert rather than a quick overnight, are interested in the wider Merzouga area (Khamlia, Rissani, nomad tracks), or want two chances at the dunes.",
+          "Choose the 4-day tour if you want the Draa Valley and Zagora, the Anti-Atlas crossing, three different overnight locations, and a return through Todra, Dades, and Ait Ben Haddou instead of a direct final-day drive.",
         ],
       },
     ],
@@ -635,16 +635,16 @@ export const blogPosts: BlogPost[] = [
       {
         heading: "Camp and accommodation",
         body: [
-          "On a shared tour, accommodation is usually fixed for the whole group. On a private tour, you can request a specific camp category (standard, upgraded, or luxury) and any hotel preferences. All our Marrakech to Merzouga tours are private — contact us with your group size and dates.",
+          "On a shared tour, accommodation is usually fixed for the whole group. Our private tours already include a luxury desert tent, and you can request a specific camp or hotel preference. Any price difference is confirmed before booking.",
         ],
       },
     ],
   },
   {
     slug: "standard-vs-luxury-merzouga-desert-camp",
-    title: "Standard vs Luxury Merzouga Desert Camp: What Is the Difference?",
+    title: "Included Luxury Merzouga Camp vs a Specific Camp Upgrade",
     excerpt:
-      "A practical guide to the difference between standard and luxury desert camps at Erg Chebbi near Merzouga, covering facilities, comfort, price, and how to choose the right camp for your tour.",
+      "What the included luxury Erg Chebbi camp provides, when a specific camp request may cost more, and what to confirm before booking.",
     publishedAt: "2026-10-28",
     readingTime: "5 min read",
     primaryTourSlug: "3-day-marrakech-to-merzouga-desert-tour",
@@ -652,33 +652,33 @@ export const blogPosts: BlogPost[] = [
     heroImageAlt: "Desert camp tents under a starlit sky in the Erg Chebbi dunes near Merzouga",
     sections: [
       {
-        heading: "What a standard desert camp includes",
+        heading: "What the normal tour package includes",
         body: [
-          "A standard Merzouga desert camp typically offers Berber tents with beds or mattresses on raised platforms, blankets, shared bathroom facilities, dinner, and a communal fire and music in the evening. The experience is genuine — the sky, the silence, and the sunrise are the same regardless of camp category.",
+          "Every normal 3 Days Merzouga tour package includes a luxury desert tent with a real bed, heating/AC, and a private internal bathroom. Dinner and breakfast are included with the camp night. We confirm the selected camp and room arrangement in writing before booking.",
         ],
       },
       {
-        heading: "What a luxury camp adds",
+        heading: "When a camp upgrade may apply",
         body: [
-          "An upgraded or luxury Merzouga camp typically features larger tents or permanent-structure canvas suites, proper beds with better mattresses and linen, en-suite or private bathroom facilities, better lighting, and quieter positioning with more space between tents. Luxury camps often cater to fewer guests, which means more privacy.",
+          "The included accommodation is already a luxury camp. An additional charge applies only when you request a particular named camp whose rate is higher than the camp included in the normal package. We show that difference separately rather than presenting essential comfort as an upgrade.",
         ],
       },
       {
-        heading: "Private bathrooms: the deciding factor",
+        heading: "Facilities already included",
         body: [
-          "For most travelers, the key difference is bathroom access. Standard camps use shared bathroom blocks. Upgraded camps provide bathrooms closer to or attached to each tent, which matters particularly on cold desert nights. If private bathrooms matter to your group, request a luxury or upgraded camp when booking.",
+          "A real bed, heating/AC, and a private bathroom inside the tent are included in the normal price. Exact layouts and operating conditions can vary by camp, so we confirm the property details for your date before payment.",
         ],
       },
       {
-        heading: "Does camp category change the experience?",
+        heading: "Does the specific camp change the experience?",
         body: [
-          "Not fundamentally. The dunes, the camel trek, the sunset, the stars, and the silence are the same. The choice is about how comfortable you sleep and whether you have a private bathroom — not about whether you experience the Sahara authentically.",
+          "A specific property can change the camp location, style, dining, tent size, or atmosphere, but the normal package already provides the core luxury facilities. Choose a named camp because you prefer that property, not because you need to upgrade to obtain a real bed or private bathroom.",
         ],
       },
       {
         heading: "How to choose",
         body: [
-          "If you are there for the dunes and the desert experience, a standard camp is a perfectly good choice. If you value a private bathroom, better bedding, or are celebrating a special occasion, an upgraded camp is worth the extra cost. Tell us your preference when you enquire about a tour.",
+          "Use the included luxury camp when you are happy for us to select the available property that meets the stated standard. If you already have a camp in mind, send us its name and we will check availability and quote any difference clearly.",
         ],
       },
     ],
@@ -697,31 +697,31 @@ export const blogPosts: BlogPost[] = [
       {
         heading: "How pricing works on private tours",
         body: [
-          "The cost of a Marrakech to Merzouga desert tour depends primarily on your group size. Private tours share the vehicle, driver, and operational costs among your group — so the more people you bring, the lower the per-person price. A solo traveler pays significantly more than someone in a group of five.",
+          "The cost of a Marrakech to Merzouga desert tour depends primarily on your group size. Private tours share the vehicle, driver, and operational costs among your group, so the per-person rate becomes lower as the group grows. Published tours currently require at least two travelers.",
         ],
       },
       {
         heading: "3-Day Marrakech to Merzouga (round trip)",
         body: [
-          "Per-person prices: approximately €475 for 1 traveler, €330 for 2 travelers, €250 for 3–4 travelers, and €200 for 5 or more travelers. These prices include private vehicle, driver, hotel night in Dades Valley, desert camp night in Merzouga, camel trek, two breakfasts, and two dinners.",
+          "Current per-person prices are €360 for 2 travelers, €280 for 3–4 travelers, and €230 for 5 or more travelers. The tour page shows the current group-size estimate; we confirm availability, camp arrangements, and the final written inclusions before booking.",
         ],
       },
       {
         heading: "3-Day Marrakech to Fes (via Merzouga)",
         body: [
-          "Per-person prices: approximately €515 for 1 traveler, €360 for 2 travelers, €270 for 3–4 travelers, and €220 for 5 or more travelers. Same inclusions as the round trip, finishing with drop-off in Fes.",
+          "Current per-person prices are €390 for 2 travelers, €300 for 3–4 travelers, and €250 for 5 or more travelers. This route finishes in Fes rather than returning to Marrakech.",
         ],
       },
       {
-        heading: "4-Day Marrakech to Merzouga (with discovery day)",
+        heading: "4-Day Marrakech to Merzouga via Zagora",
         body: [
-          "Per-person prices: approximately €605 for 1 traveler, €420 for 2 travelers, €330 for 3–4 travelers, and €270 for 5 or more travelers. Adds a third night, three breakfasts, three dinners, and a full desert discovery day.",
+          "Current per-person prices are €450 for 2 travelers, €360 for 3–4 travelers, and €300 for 5 or more travelers. The circuit adds a third overnight stay and travels through the Draa Valley, Zagora, the Anti-Atlas, Erg Chebbi, Todra Gorge, Dades, and Ait Ben Haddou.",
         ],
       },
       {
         heading: "What costs extra",
         body: [
-          "Lunches and drinks (roughly €10–€20 per person per day), entrance fees at heritage sites, optional local activities (quad biking, sandboarding, buggy rides), a local monument guide at Ait Ben Haddou, luxury camp upgrades, and travel insurance are all additional costs not included in tour prices.",
+          "Lunches and drinks (roughly €10–€20 per person per day), entrance fees at heritage sites, optional local activities (quad biking, sandboarding, buggy rides), a local monument guide at Ait Ben Haddou, supplements for a specifically requested higher-priced camp, and travel insurance are additional costs.",
         ],
       },
     ],
@@ -823,7 +823,7 @@ export const blogPosts: BlogPost[] = [
       {
         heading: "What is normally included",
         body: [
-          "Our Marrakech to Merzouga desert tours include: private air-conditioned transport, a professional local driver, hotel or kasbah accommodation in Dades Valley, desert camp accommodation in Merzouga, the Erg Chebbi camel trek, and breakfasts and dinners during overnight stays. All tours are private — your group has a dedicated vehicle and driver for the full duration.",
+          "Our published Marrakech to Merzouga tours include private air-conditioned transport, a local driver, the stated hotel or kasbah nights, desert camp accommodation, and breakfasts and dinners during overnight stays. Camp access and camel or 4x4 arrangements are confirmed in writing with your final quote. All published tours are private for your group.",
         ],
       },
       {
