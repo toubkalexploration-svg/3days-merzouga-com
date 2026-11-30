@@ -4,7 +4,7 @@ import { SectionHeading } from "../components/SectionHeading";
 import { defaultOgImage, siteName, siteUrl } from "../data/site";
 
 export const metadata: Metadata = {
-  title: "Merzouga Tour Booking and Refund Policy | 3 Days Merzouga",
+  title: "Booking and Refund Policy",
   description:
     "Read the 3 Days Merzouga booking, refund, cancellation, included services, and custom tour policy for Marrakech to Merzouga desert tours.",
   alternates: {
@@ -32,7 +32,7 @@ const includedServices = [
   "Air-conditioned transportation for your private group from Marrakech",
   "Professional local driver experienced with High Atlas and Sahara roads",
   "Breakfasts and dinners during all overnight stays",
-  "Desert camp accommodation in Merzouga (standard or luxury option)",
+  "Luxury desert camp tent with a real bed, heating/AC, and a private internal bathroom",
   "Hotel or kasbah accommodation during the journey (e.g. Dades Valley)",
   "Erg Chebbi camel trek at sunset and sunrise",
   "Scenic stops, photo opportunities, and rest breaks throughout the route",
@@ -62,16 +62,15 @@ export default function BookingPolicyPage() {
             <section className="rounded-2xl border border-stone-200 bg-white/95 p-6 shadow-sm sm:p-8">
               <h2 className="text-2xl font-black text-slate-900">Refund and cancellation policy</h2>
               <ul className="mt-5 grid gap-4 leading-8 text-slate-700">
-                <li><strong className="text-slate-900">7+ days before departure:</strong> Full refund with no cancellation fee.</li>
-                <li><strong className="text-slate-900">Late bookings (2–3 days before departure):</strong> May still be cancelled for a full refund before the tour begins.</li>
-                <li><strong className="text-slate-900">Less than 4 days before departure:</strong> 50% refund for earlier confirmed bookings, as vehicle reservations, driver scheduling, and camp/hotel commitments have already been confirmed.</li>
+                <li><strong className="text-slate-900">7 or more days before departure:</strong> Full refund with no cancellation fee.</li>
+                <li><strong className="text-slate-900">Fewer than 7 days before departure:</strong> 50% refund, as vehicle reservations, driver scheduling, and camp/hotel commitments may already be confirmed.</li>
               </ul>
             </section>
 
             <section className="rounded-2xl border border-stone-200 bg-white/95 p-6 shadow-sm sm:p-8">
               <h2 className="text-2xl font-black text-slate-900">Private and custom desert tours</h2>
               <p className="mt-5 leading-8 text-slate-700">
-                Every commercial itinerary can be customized on request. We adapt hotel category, desert camp style (standard or luxury), route stops, departure timing, and extra rest nights in Dades Valley or Merzouga according to your party&apos;s preferences.
+                Every commercial itinerary can be customized on request. The normal package already includes a luxury ensuite desert tent. We can also adapt hotel category, route stops, departure timing, extra rest nights, or check a specific named camp and itemize any price difference before booking.
               </p>
             </section>
 

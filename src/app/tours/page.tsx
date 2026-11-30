@@ -9,7 +9,7 @@ import { defaultOgImage, photos, siteName } from "../data/site";
 import { siteUrl, tours } from "../data/tours";
 
 export const metadata: Metadata = {
-  title: "Private Morocco Desert Tours from Marrakech",
+  title: { absolute: "Private Morocco Desert Tours from Marrakech" },
   description:
     "Compare private Marrakech desert tours: a 3-day Marrakech to Fes route, classic 3-day Merzouga round trip, and a 4-day Zagora and Erg Chebbi circuit.",
   alternates: {

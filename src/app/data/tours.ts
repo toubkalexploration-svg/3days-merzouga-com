@@ -357,7 +357,7 @@ export const tours: Tour[] = [
       "Professional local driver",
       "Camel trek across the Erg Chebbi dunes",
       "1 night in a hotel or kasbah in Dades Valley",
-      "1 night in a traditional Berber desert camp",
+      "1 night in a luxury desert camp tent with a real bed, heating/AC, and a private internal bathroom",
       "Breakfasts and dinners",
       "Drop-off at your accommodation in Fes",
     ],
@@ -379,7 +379,7 @@ export const tours: Tour[] = [
       {
         question: "Is the camel trek included?",
         answer:
-          "Yes. The camel trek across the Erg Chebbi dunes is included, with sunset on the dunes and one night in a traditional Berber desert camp.",
+          "Yes. The camel trek across the Erg Chebbi dunes is included, with sunset on the dunes and one night in the included luxury ensuite desert camp.",
       },
       {
         question: "How much driving is involved on this Marrakech to Fes desert tour?",
@@ -782,9 +782,8 @@ export const tours: Tour[] = [
     endingCity: "Chefchaouen",
     tripType: "one-way",
     tourType: "private",
-    maximumGroupSize: 6,
-    startingPrice: 580,
-    startingPriceCondition: "based on 6 travelers",
+    startingPrice: 540,
+    startingPriceCondition: "based on 11 or more travelers",
     heroImage: photos.sixDayChefchaouenHero.src,
     cardImage: photos.sixDayChefchaouenHero.src,
     summary:
@@ -794,7 +793,7 @@ export const tours: Tour[] = [
     bestFor: [
       "First-time visitors who want southern landscapes and northern culture in one route",
       "Travelers starting in Marrakech and continuing north without backtracking",
-      "Couples, families, and friends who prefer a private journey for 2–6 people",
+      "Couples, families, and friends who prefer a private journey with group pricing",
       "Guests who want the Sahara, Fes, Volubilis, and Chefchaouen in one itinerary",
     ],
     route: ["Marrakech", "Ait Ben Haddou", "Dades Valley", "Todra Gorge", "Merzouga", "Fes", "Volubilis", "Chefchaouen"],
@@ -811,7 +810,7 @@ export const tours: Tour[] = [
       finish: "Chefchaouen, with an optional same-day transfer to Casablanca or Marrakech",
       totalDistanceKm: "Approximately 1,300 km from Marrakech to Chefchaouen",
       longestDrivingDay: "Day 3 from Merzouga to Fes (approximately 7–8 hours driving)",
-      availability: "Private tour for groups of 2–6 travelers",
+      availability: "Private tour from 2 travelers",
       accommodationNights: "1 night Dades, 1 luxury desert camp, 2 nights Fes, 1 night Chefchaouen",
       campCategories: "Luxury tent included: real bed, heating/AC, and private internal bathroom",
       mealsIncluded: "5 breakfasts and dinners on Nights 1, 2, 3, and 5; Day 4 dinner is at leisure",
@@ -923,6 +922,8 @@ export const tours: Tour[] = [
       { minPeople: 4, maxPeople: 4, pricePerPerson: 700 },
       { minPeople: 5, maxPeople: 5, pricePerPerson: 630 },
       { minPeople: 6, maxPeople: 6, pricePerPerson: 580 },
+      { minPeople: 7, maxPeople: 10, pricePerPerson: 560 },
+      { minPeople: 11, pricePerPerson: 540 },
     ],
     faqs: [
       {
@@ -958,7 +959,7 @@ export const tours: Tour[] = [
       {
         question: "What group sizes can book this tour?",
         answer:
-          "This published private tour is available only for groups of 2 to 6 travelers. The per-person price is shown separately for each exact group size.",
+          "This private tour starts from two travelers. Prices are shown for each exact group size from 2 to 6, then for groups of 7–10 and 11 or more travelers.",
       },
       {
         question: "What type of desert camp is included?",
@@ -973,7 +974,7 @@ export const tours: Tour[] = [
     seo: {
       title: "6-Day Marrakech to Chefchaouen Tour via Sahara & Fes",
       description:
-        "Private 6-day Marrakech to Chefchaouen desert tour via Ait Ben Haddou, Dades, Erg Chebbi, Fes, Volubilis, and the Rif Mountains for groups of 2–6.",
+        "Private 6-day Marrakech to Chefchaouen tour via Ait Ben Haddou, Dades, Erg Chebbi, Fes, Volubilis, and the Rif Mountains, with group pricing.",
     },
   },
 ];

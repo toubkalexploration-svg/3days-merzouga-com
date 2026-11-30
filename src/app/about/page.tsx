@@ -8,9 +8,9 @@ import { contactEmail, contactPhoneDisplay, contactWhatsAppUrl } from "../data/c
 import { operatorGoogleProfileUrl, operatorName, operatorUrl, photos, siteName, siteUrl, trustProfile } from "../data/site";
 
 export const metadata: Metadata = {
-  title: "About Our Local Morocco Desert Tour Team | 3 Days Merzouga",
+  title: "About Our Morocco Desert Tour Team",
   description:
-    "Learn about 3 Days Merzouga, operated by Atlas Toubkal Trek: our focus on private Marrakech to Merzouga routes, local drivers, honest travel times, and desert camp standards.",
+    "Meet the local team behind 3 Days Merzouga and learn about our private routes, experienced drivers, honest travel times, and accommodation standards.",
   alternates: { canonical: "/about" },
   openGraph: {
     title: "About 3 Days Merzouga",

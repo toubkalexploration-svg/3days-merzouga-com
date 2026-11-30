@@ -6,7 +6,7 @@ import { siteName, siteUrl } from "../data/site";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
-  description: "How 3 Days Merzouga handles information sent through email, WhatsApp, and tour enquiries.",
+  description: "Learn how 3 Days Merzouga handles personal information shared through email, WhatsApp, and tour enquiries, including retention and security practices.",
   alternates: { canonical: "/privacy" },
   openGraph: {
     title: `Privacy Policy | ${siteName}`,

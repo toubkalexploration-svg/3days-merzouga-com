@@ -11,6 +11,30 @@ type PageProps = {
   params: Promise<{ slug: string }>;
 };
 
+const seoTitles: Record<string, string> = {
+  "why-3-day-marrakech-to-merzouga-tour-is-popular": "Why the 3-Day Marrakech to Merzouga Tour Is Popular",
+  "3-day-marrakech-to-merzouga-desert-tour-guide": "3-Day Marrakech to Merzouga Desert Tour Guide",
+  "best-time-to-visit-merzouga": "Best Time to Visit Merzouga: Monthly Guide",
+  "what-to-pack-for-merzouga-desert-tour": "Merzouga Desert Packing List",
+  "language-in-morocco-travel-guide": "Languages in Morocco: A Traveler's Guide",
+  "kasbah-ait-ben-haddou-guide": "Ait Ben Haddou Guide: Morocco's Famous Ksar",
+  "merzouga-vs-zagora-desert-tour": "Merzouga vs Zagora: Which Desert Is Better?",
+  "3-day-vs-4-day-marrakech-merzouga-tour": "3-Day vs 4-Day Marrakech to Merzouga Tour",
+  "marrakech-to-merzouga-distance-driving-time": "Marrakech to Merzouga: Distance and Drive Time",
+  "private-vs-shared-merzouga-tour": "Private vs Shared Merzouga Tours",
+  "standard-vs-luxury-merzouga-desert-camp": "Luxury Merzouga Camps: What Is Included?",
+  "how-much-does-a-merzouga-tour-cost": "Marrakech to Merzouga Tour Cost Guide",
+  "can-you-visit-merzouga-from-marrakech-in-two-days": "Marrakech to Merzouga in Two Days?",
+  "marrakech-to-fes-via-merzouga-desert-route": "Marrakech to Fes via Merzouga: Route Guide",
+  "what-is-included-on-a-merzouga-tour": "Merzouga Tour Inclusions and Extra Costs",
+};
+
+function conciseDescription(description: string, limit = 155) {
+  if (description.length <= limit) return description;
+  const shortened = description.slice(0, limit + 1).replace(/\s+\S*$/, "").replace(/[,:;\s]+$/, "");
+  return `${shortened}.`;
+}
+
 export function generateStaticParams() {
   return blogPosts.map((post) => ({ slug: post.slug }));
 }
@@ -23,15 +47,18 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     return {};
   }
 
+  const seoTitle = seoTitles[post.slug] ?? post.title;
+  const seoDescription = conciseDescription(post.excerpt);
+
   return {
-    title: `${post.title} | 3 Days Merzouga`,
-    description: post.excerpt,
+    title: { absolute: seoTitle },
+    description: seoDescription,
     alternates: {
       canonical: `/blog/${post.slug}`,
     },
     openGraph: {
-      title: post.title,
-      description: post.excerpt,
+      title: seoTitle,
+      description: seoDescription,
       url: `${siteUrl}/blog/${post.slug}`,
       type: "article",
       publishedTime: post.publishedAt,
@@ -40,8 +67,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     },
     twitter: {
       card: "summary_large_image",
-      title: post.title,
-      description: post.excerpt,
+      title: seoTitle,
+      description: seoDescription,
       images: [post.heroImage],
     },
   };

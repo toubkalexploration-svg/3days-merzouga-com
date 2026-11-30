@@ -12,6 +12,7 @@ export function DesktopBookingDock({ tour }: DesktopBookingDockProps) {
   const [isOpen, setIsOpen] = useState(false);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -23,6 +24,22 @@ export function DesktopBookingDock({ tour }: DesktopBookingDockProps) {
 
     function closeOnEscape(event: KeyboardEvent) {
       if (event.key === "Escape") setIsOpen(false);
+      if (event.key !== "Tab") return;
+
+      const focusable = dialogRef.current?.querySelectorAll<HTMLElement>(
+        'button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
+      );
+      if (!focusable?.length) return;
+
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
     }
 
     document.addEventListener("keydown", closeOnEscape);
@@ -47,7 +64,7 @@ export function DesktopBookingDock({ tour }: DesktopBookingDockProps) {
       </button>
 
       {isOpen ? (
-        <div className="fixed inset-0 z-50" role="dialog" aria-modal="true" aria-label={`Enquire about ${tour.title}`}>
+        <div ref={dialogRef} className="fixed inset-0 z-50" role="dialog" aria-modal="true" aria-label={`Enquire about ${tour.title}`}>
           <button
             type="button"
             className="absolute inset-0 h-full w-full bg-slate-950/50 backdrop-blur-[2px]"

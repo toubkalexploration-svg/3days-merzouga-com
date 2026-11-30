@@ -8,7 +8,7 @@ import { contactEmail, contactMailtoUrl, contactPhoneDisplay, contactWhatsAppUrl
 import { defaultOgImage, siteName, siteUrl } from "../data/site";
 
 export const metadata: Metadata = {
-  title: "Book a Marrakech to Merzouga Desert Tour | 3 Days Merzouga",
+  title: "Book a Morocco Desert Tour",
   description:
     "Contact 3 Days Merzouga by WhatsApp, email, or booking form to plan a Marrakech to Merzouga desert tour, private Sahara trip, or custom Morocco itinerary.",
   alternates: {
@@ -133,6 +133,7 @@ export default function ContactPage() {
                   <option>3-Day Marrakech to Merzouga Desert Tour</option>
                   <option>3-Day Marrakech to Fes Desert Tour</option>
                   <option>4-Day Marrakech to Merzouga Desert Tour</option>
+                  <option>6-Day Marrakech to Chefchaouen Desert Tour</option>
                   <option>Custom Morocco desert tour</option>
                 </select>
               </label>
@@ -185,7 +186,7 @@ export default function ContactPage() {
               className="min-h-12 rounded-full bg-[#b8793c] px-6 font-black text-white shadow-md transition hover:-translate-y-0.5 hover:bg-[#96612f]"
               type="submit"
             >
-              Send Desert Tour Request
+              Prepare Email Enquiry
             </button>
             <p className="text-xs leading-5 text-white/70">
               This form opens your email application; the website does not store your message. Read our <Link href="/privacy" className="font-bold text-[#e8b86f] underline underline-offset-2">privacy policy</Link>.

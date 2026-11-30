@@ -40,10 +40,10 @@ export function Header() {
   }, [isOpen]);
 
   return (
-    <header className="sticky top-0 z-30 w-full bg-[#b8793c]/95 py-3 text-white shadow-lg backdrop-blur-md">
+    <header className="sticky top-0 z-30 w-full border-b border-white/10 bg-[#10212a]/95 py-3 text-white shadow-[0_12px_36px_rgba(8,20,27,0.2)] backdrop-blur-xl">
       <div className="relative z-30 mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
         <Link href="/" className="group flex items-center gap-3" aria-label="3 Days Merzouga home">
-          <span className="grid h-11 w-11 place-items-center rounded-lg bg-white shadow-md transition-transform duration-300 group-hover:scale-105">
+          <span className="grid h-11 w-11 place-items-center rounded-xl bg-white shadow-[0_8px_24px_rgba(0,0,0,0.2)] ring-1 ring-white/20 transition-transform duration-300 group-hover:scale-105">
             <Image
               src="/logo-transparent.png"
               alt="3 Days Merzouga logo"
@@ -56,20 +56,20 @@ export function Header() {
           </span>
           <span className="grid leading-none">
             <strong className="text-base font-black uppercase tracking-wider text-white sm:text-lg">3 Days Merzouga</strong>
-            <span className="-mt-0.5 text-[0.66rem] font-bold uppercase tracking-[0.25em] text-orange-100">Desert tours</span>
+            <span className="-mt-0.5 text-[0.66rem] font-bold uppercase tracking-[0.25em] text-[#e8b86f]">Desert tours</span>
           </span>
         </Link>
 
         <nav className="hidden items-center gap-5 text-[0.72rem] font-bold uppercase tracking-wider md:flex" aria-label="Primary navigation">
           {navItems.map((item) => (
-            <Link key={item.href} href={item.href} className="shrink-0 text-white transition hover:text-brand-slate">
+            <Link key={item.href} href={item.href} className="shrink-0 text-white/85 transition hover:text-[#e8b86f]">
               {item.label}
             </Link>
           ))}
         </nav>
 
         <div className="flex items-center gap-2 sm:gap-3">
-          <Link href="/contact" className="shrink-0 rounded-xl bg-brand-slate px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-white shadow-md transition duration-300 hover:scale-105 hover:bg-[#213946]">
+          <Link href="/contact" className="shrink-0 rounded-xl bg-[#b8793c] px-4 py-2.5 text-xs font-black uppercase tracking-wider text-white shadow-[0_8px_20px_rgba(184,121,60,0.28)] ring-1 ring-[#e8b86f]/35 transition duration-300 hover:-translate-y-0.5 hover:bg-[#c98b4d]">
             Book Now
           </Link>
 
@@ -100,7 +100,9 @@ export function Header() {
 
       <div
         id="mobile-navigation"
-        className={`absolute left-0 top-full z-20 w-full border-t border-white/10 bg-[#b8793c] shadow-xl transition-all duration-300 ease-in-out md:hidden ${
+        aria-hidden={!isOpen}
+        inert={!isOpen}
+        className={`absolute left-0 top-full z-20 w-full border-t border-white/10 bg-[#10212a]/98 shadow-2xl backdrop-blur-xl transition-all duration-300 ease-in-out md:hidden ${
           isOpen ? "opacity-100 translate-y-0" : "pointer-events-none opacity-0 -translate-y-2"
         }`}
       >
@@ -111,7 +113,7 @@ export function Header() {
               ref={index === 0 ? firstMenuLinkRef : undefined}
               href={item.href}
               onClick={() => setIsOpen(false)}
-              className="rounded-md px-4 py-3 text-xs font-bold uppercase tracking-wider text-white transition hover:bg-white/15 hover:text-brand-slate"
+              className="rounded-lg px-4 py-3 text-xs font-bold uppercase tracking-wider text-white/90 transition hover:bg-white/10 hover:text-[#e8b86f]"
             >
               {item.label}
             </Link>

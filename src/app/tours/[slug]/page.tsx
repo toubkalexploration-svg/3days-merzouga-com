@@ -8,6 +8,7 @@ import { Header } from "../../components/Header";
 import { JsonLd } from "../../components/JsonLd";
 import { SectionHeading } from "../../components/SectionHeading";
 import { TourRouteMap } from "../../components/TourRouteMap";
+import { TourSectionNav } from "../../components/TourSectionNav";
 import { blogPosts } from "../../data/blog";
 import { createWhatsAppUrl } from "../../data/contact";
 import { siteName } from "../../data/site";
@@ -40,7 +41,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   }
 
   return {
-    title: tour.seo.title,
+    title: { absolute: tour.seo.title },
     description: tour.seo.description,
     alternates: {
       canonical: `/tours/${tour.slug}`,
@@ -162,16 +163,7 @@ export default async function TourPage({ params }: PageProps) {
         </div>
       </section>
 
-      <nav className="sticky top-0 z-30 border-y border-slate-200 bg-white/95 px-4 shadow-sm backdrop-blur" aria-label="Tour page sections">
-        <div className="mx-auto flex max-w-7xl gap-6 overflow-x-auto py-3 text-sm font-bold text-slate-700 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-          <a href="#overview" className="whitespace-nowrap hover:text-brand-terracotta">Overview</a>
-          <a href="#itinerary" className="whitespace-nowrap hover:text-brand-terracotta">Itinerary</a>
-          <a href="#route-map" className="whitespace-nowrap hover:text-brand-terracotta">Route map</a>
-          <a href="#inclusions" className="whitespace-nowrap hover:text-brand-terracotta">Inclusions</a>
-          <a href="#faq" className="whitespace-nowrap hover:text-brand-terracotta">FAQ</a>
-          <a href="#booking" className="whitespace-nowrap text-brand-terracotta">Prices &amp; enquiry</a>
-        </div>
-      </nav>
+      <TourSectionNav />
 
       <section className="border-b border-slate-200 bg-white px-4 py-10 sm:px-6 lg:px-8" aria-labelledby="quick-answer-title">
         <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[1.25fr_0.75fr] lg:items-center">

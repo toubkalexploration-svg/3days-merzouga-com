@@ -50,14 +50,15 @@ export function TourCard({
           </p>
 
           <div className="mb-4 border-t border-slate-100 pt-4">
-            <ul className="space-y-1.5 text-xs text-slate-600">
-              {tour.route.slice(0, 3).map((stop) => (
-                <li key={stop} className="flex items-start gap-1.5">
-                  <span className="mt-0.5 font-bold text-brand-terracotta">&bull;</span>
-                  <span className="line-clamp-1">{stop}</span>
+            <p className="text-[10px] font-black uppercase tracking-[0.16em] text-brand-terracotta">Complete route</p>
+            <ol className="mt-2 flex flex-wrap items-center gap-x-1.5 gap-y-1 text-xs font-semibold leading-5 text-slate-700">
+              {tour.route.map((stop, index) => (
+                <li key={`${stop}-${index}`} className="flex items-center gap-1.5">
+                  {index > 0 ? <span className="text-brand-terracotta" aria-hidden="true">&rarr;</span> : null}
+                  <span>{stop}</span>
                 </li>
               ))}
-            </ul>
+            </ol>
           </div>
 
           <div className="mt-auto flex flex-col gap-3 border-t border-slate-100 pt-4 sm:flex-row sm:items-end sm:justify-between">

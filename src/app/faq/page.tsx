@@ -7,7 +7,7 @@ import { defaultOgImage, siteName, siteUrl } from "../data/site";
 import { sharedFaqs, tours, type FaqItem } from "../data/tours";
 
 export const metadata: Metadata = {
-  title: "Merzouga Desert Tour FAQ | 3 Days Merzouga",
+  title: "Merzouga Desert Tour FAQ",
   description:
     "Answers to common questions about Marrakech to Merzouga desert tours, camel trekking, Sahara camps, private tours, route timing, packing, and tour customization.",
   alternates: {
