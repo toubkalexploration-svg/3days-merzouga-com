@@ -5,6 +5,9 @@ import Script from "next/script";
 const widgetScript =
   "https://www.jscache.com/wejs?wtype=cdswritereviewlgvi&uniq=961&locationId=34844044&lang=en_US&display_version=2";
 
+const writeReviewUrl =
+  "https://www.tripadvisor.com/UserReviewEdit-g293734-d34844044-3_Day_Marrakech_to_Merzouga_Desert_Tours_with_Camel_Trekking-Marrakech_Marrakech_Safi.html";
+
 export function TripadvisorReviewWidget() {
   return (
     <aside
@@ -25,7 +28,7 @@ export function TripadvisorReviewWidget() {
           <div id="TA_cdswritereviewlgvi961" className="TA_cdswritereviewlgvi">
             <ul id="TjChkmsMP" className="TA_links DFn6Rv">
               <li id="GszLBHyBS" className="IHCa43">
-                <a target="_blank" rel="noopener noreferrer" href="https://www.tripadvisor.com/">
+                <a target="_blank" rel="noopener noreferrer" href={writeReviewUrl}>
                   {/* This third-party widget requires TripAdvisor's supplied SVG fallback markup. */}
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
