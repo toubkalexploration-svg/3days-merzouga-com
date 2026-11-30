@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Header } from "./components/Header";
 import { JsonLd } from "./components/JsonLd";
 import { SectionHeading } from "./components/SectionHeading";
+import { TripadvisorReviewWidget } from "./components/TripadvisorReviewWidget";
 import { TourCard } from "./components/TourCard";
 import { contactEmail, contactPhoneDisplay, contactWhatsAppUrl } from "./data/contact";
 import { operatorGoogleProfileUrl, operatorName, operatorUrl, photos } from "./data/site";
@@ -255,7 +256,7 @@ export default function Home() {
       {/* Operator Credibility: Atlas Toubkal Trek profile link without unverified ratings */}
       <section className="bg-white px-4 py-16 sm:px-6 lg:px-8" aria-labelledby="operator-trust">
         <div className="mx-auto max-w-7xl">
-          <div className="rounded-2xl border border-slate-200 bg-slate-50 p-8 sm:p-10">
+          <div className="grid gap-8 rounded-2xl border border-slate-200 bg-slate-50 p-8 sm:p-10 lg:grid-cols-[1.2fr_0.8fr] lg:items-center">
             <div className="max-w-3xl">
               <p className="text-xs font-black uppercase tracking-[0.22em] text-brand-terracotta">Operated by Atlas Toubkal Trek</p>
               <h2 id="operator-trust" className="mt-3 text-2xl font-black tracking-tight text-slate-950 sm:text-3xl">Backed by established local Morocco travel operations.</h2>
@@ -282,6 +283,7 @@ export default function Home() {
                 </Link>
               </div>
             </div>
+            <TripadvisorReviewWidget />
           </div>
         </div>
       </section>
