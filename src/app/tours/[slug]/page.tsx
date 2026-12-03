@@ -177,11 +177,12 @@ export default async function TourPage({ params }: PageProps) {
             </p>
           </div>
           <div className="rounded-2xl bg-[#132028] p-6 text-white shadow-lg">
-            <p className="text-sm font-bold text-white/65">Starting price</p>
+            <p className="text-sm font-bold text-white/65">{tour.departureCity} &rarr; {tour.endingCity}</p>
             <p className="mt-1 text-4xl font-black text-[#e8b86f]">&euro;{tour.startingPrice}</p>
             <p className="mt-1 text-sm text-white/75">per person, {tour.startingPriceCondition}</p>
+            <p className="mt-3 text-xs leading-5 text-white/70">Luxury ensuite camp with a real bed, heating/AC, dinner, and breakfast included.</p>
             <a href="#booking" className="mt-5 inline-flex min-h-11 items-center justify-center rounded-full bg-white px-5 text-sm font-black text-slate-950">
-              Check your group price
+              Get your group quote
             </a>
           </div>
         </div>

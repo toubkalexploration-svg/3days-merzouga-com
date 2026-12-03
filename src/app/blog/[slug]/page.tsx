@@ -31,6 +31,12 @@ const seoTitles: Record<string, string> = {
 
 function conciseDescription(description: string, limit = 155) {
   if (description.length <= limit) return description;
+  const sentences = description.match(/[^.!?]+[.!?]+/g) ?? [];
+  const complete = sentences.reduce(
+    (result, sentence) => (result.length + sentence.trim().length + 1 <= limit ? `${result} ${sentence.trim()}`.trim() : result),
+    "",
+  );
+  if (complete) return complete;
   const shortened = description.slice(0, limit + 1).replace(/\s+\S*$/, "").replace(/[,:;\s]+$/, "");
   return `${shortened}.`;
 }
@@ -48,7 +54,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   }
 
   const seoTitle = seoTitles[post.slug] ?? post.title;
-  const seoDescription = conciseDescription(post.excerpt);
+  const seoDescription = post.seoDescription ?? conciseDescription(post.excerpt);
 
   return {
     title: { absolute: seoTitle },
@@ -198,6 +204,14 @@ export default async function BlogPostPage({ params }: PageProps) {
                       <p key={index}>{paragraph}</p>
                     ))}
                   </div>
+                  {section.decisionLink ? (
+                    <Link
+                      href={section.decisionLink.href}
+                      className="mt-5 inline-flex font-black text-brand-terracotta underline decoration-brand-terracotta/40 underline-offset-4 hover:decoration-brand-terracotta"
+                    >
+                      {section.decisionLink.label} &rarr;
+                    </Link>
+                  ) : null}
                 </section>
               ))}
 

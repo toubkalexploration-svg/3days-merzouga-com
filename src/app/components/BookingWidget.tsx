@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import { contactEmail, createWhatsAppUrl } from "../data/contact";
 import type { Tour } from "../data/tours";
 import { getPriceForGroup } from "../data/tours";
-import { trackInquiryPrepared } from "../lib/analytics";
+import { trackEmailClick, trackInquiryPrepared, trackWhatsAppClick } from "../lib/analytics";
 
 type BookingWidgetProps = {
   tour: Tour;
@@ -20,7 +20,7 @@ export function BookingWidget({ tour, idPrefix = "booking" }: BookingWidgetProps
   const tier = useMemo(() => getPriceForGroup(tour, people), [people, tour]);
   const total = tier.pricePerPerson * people;
   const whatsappUrl = createWhatsAppUrl(
-    `Hello 3 Days Merzouga, I am interested in the ${tour.title} for ${people} travelers. Please confirm availability and the final quote.`,
+    `Hello 3 Days Merzouga, I am interested in the ${tour.title} (${tour.departureCity} to ${tour.endingCity}) for ${people} travelers. The estimate shown is EUR ${total} total (EUR ${tier.pricePerPerson} per person). Please confirm availability and the final quote.`,
   );
 
   function updatePeopleInput(value: string) {
@@ -38,6 +38,7 @@ export function BookingWidget({ tour, idPrefix = "booking" }: BookingWidgetProps
   function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     trackInquiryPrepared(tour.title, total, people);
+    trackEmailClick("tour_booking_form", tour.slug);
 
     const formData = new FormData(event.currentTarget);
     const subject = `Desert Tour Booking Request: ${tour.title} (${people} travelers)`;
@@ -46,6 +47,7 @@ export function BookingWidget({ tour, idPrefix = "booking" }: BookingWidgetProps
       "",
       "I would like to request a booking:",
       `Tour: ${tour.title}`,
+      `Route: ${tour.departureCity} to ${tour.endingCity}`,
       `Travelers: ${people}`,
       `Estimated total: EUR ${total} (EUR ${tier.pricePerPerson} per person)`,
       `Preferred date: ${formData.get("Date") || "To be confirmed"}`,
@@ -77,6 +79,10 @@ export function BookingWidget({ tour, idPrefix = "booking" }: BookingWidgetProps
         className="grid gap-4 bg-white p-6"
         onSubmit={handleSubmit}
       >
+        <div className="rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-slate-800">
+          <p className="font-black text-slate-950">{tour.departureCity} &rarr; {tour.endingCity}</p>
+          <p className="mt-1 leading-6">Private route for your group. Luxury ensuite camp, real bed, heating/AC, dinner, and breakfast are included.</p>
+        </div>
         <div className="grid gap-2">
           <label htmlFor={`${idPrefix}-people`} className="text-sm font-bold text-slate-800">
             Number of travelers (private group{tour.maximumGroupSize ? `, 2–${tour.maximumGroupSize}` : ""})
@@ -193,6 +199,7 @@ export function BookingWidget({ tour, idPrefix = "booking" }: BookingWidgetProps
 
         <a
           href={whatsappUrl}
+          onClick={() => trackWhatsAppClick("tour_booking_form", tour.slug)}
           className="inline-flex min-h-12 items-center justify-center rounded-full border border-[#1f9d55] bg-white px-6 text-center font-black text-[#147a41] transition hover:bg-[#f0fff6]"
         >
           Ask for This Tour on WhatsApp

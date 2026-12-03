@@ -4,6 +4,8 @@ export type BlogPost = {
   slug: string;
   title: string;
   excerpt: string;
+  /** Complete search description; falls back to a complete sentence from excerpt. */
+  seoDescription?: string;
   publishedAt: string;
   /** ISO date of the last substantial content change. Omit if unchanged since publishedAt. */
   modifiedAt?: string;
@@ -19,6 +21,7 @@ export type BlogPost = {
   sections: {
     heading: string;
     body: string[];
+    decisionLink?: { label: string; href: string };
   }[];
 };
 
@@ -554,6 +557,9 @@ export const blogPosts: BlogPost[] = [
     excerpt:
       "How far is Merzouga from Marrakech, and how long does the drive take? An honest breakdown of distances, driving hours, road quality, and why the trip needs at least three days.",
     publishedAt: "2026-10-28",
+    modifiedAt: "2026-12-03",
+    seoDescription:
+      "Marrakech to Merzouga is about 560 km. Compare three-day driving times, road conditions, and the private round trip that returns to Marrakech.",
     readingTime: "6 min read",
     primaryTourSlug: "3-day-marrakech-to-merzouga-desert-tour",
     heroImage: photos.camelCaravanSunset.src,
@@ -582,6 +588,10 @@ export const blogPosts: BlogPost[] = [
         body: [
           "The return leg is approximately 560 km and 8 to 9 hours of driving with stops. Most groups arrive back in Marrakech between 6 pm and 9 pm. Plan a relaxed evening and avoid scheduling a tight onward flight or connection the same night.",
         ],
+        decisionLink: {
+          label: "View the private 3-day Marrakech to Merzouga round trip",
+          href: "/tours/3-day-marrakech-to-merzouga-desert-tour",
+        },
       },
       {
         heading: "Road quality",
@@ -689,6 +699,9 @@ export const blogPosts: BlogPost[] = [
     excerpt:
       "A clear breakdown of what you can expect to pay for a Marrakech to Merzouga desert tour, including per-person prices by group size, what is included, and what costs extra.",
     publishedAt: "2026-10-28",
+    modifiedAt: "2026-12-03",
+    seoDescription:
+      "Compare private Marrakech to Merzouga tour prices by group size, including what the three-day round trip includes and which costs are extra.",
     readingTime: "6 min read",
     primaryTourSlug: "3-day-marrakech-to-merzouga-desert-tour",
     heroImage: photos.travelerDunes.src,
@@ -705,6 +718,10 @@ export const blogPosts: BlogPost[] = [
         body: [
           "Current per-person prices are €360 for 2 travelers, €280 for 3–4 travelers, and €230 for 5 or more travelers. The tour page shows the current group-size estimate; we confirm availability, camp arrangements, and the final written inclusions before booking.",
         ],
+        decisionLink: {
+          label: "Check prices for the private 3-day Marrakech to Merzouga round trip",
+          href: "/tours/3-day-marrakech-to-merzouga-desert-tour#booking",
+        },
       },
       {
         heading: "3-Day Marrakech to Fes (via Merzouga)",
@@ -777,6 +794,9 @@ export const blogPosts: BlogPost[] = [
     excerpt:
       "A clear guide to the Marrakech to Fes via Merzouga desert route, covering the total distance, what you see, how it compares to a direct transfer, and who it suits.",
     publishedAt: "2026-10-28",
+    modifiedAt: "2026-12-03",
+    seoDescription:
+      "Plan the Marrakech to Fes route via Merzouga: three-day driving times, major stops, and the private desert tour that finishes in Fes.",
     readingTime: "7 min read",
     primaryTourSlug: "3-day-marrakech-to-fes-desert-tour",
     heroImage: photos.todraGorge.src,
@@ -806,6 +826,10 @@ export const blogPosts: BlogPost[] = [
           "For travelers with split flights — arriving in Marrakech and departing from Fes — the answer is almost always yes. The route is genuinely beautiful, and arriving in Fes from the south gives you a completely different sense of Moroccan geography.",
           "For travelers who strongly dislike long driving days, Day 3 (Merzouga to Fes, 7–8 hours) may feel demanding. Ask us about adding a fourth day to break the journey.",
         ],
+        decisionLink: {
+          label: "View the private 3-day Marrakech to Fes tour via Merzouga",
+          href: "/tours/3-day-marrakech-to-fes-desert-tour",
+        },
       },
     ],
   },

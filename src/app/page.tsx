@@ -119,10 +119,18 @@ export default function Home() {
               Compare private Sahara tours from Marrakech, from focused 3-day and 4-day Merzouga itineraries to a 6-day journey through Fes, Volubilis, and Chefchaouen.
             </p>
             <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
-              <Link href="/tours" className="w-full rounded-xl border border-brand-terracotta bg-brand-terracotta px-8 py-4 text-center text-sm font-black uppercase tracking-wider text-white shadow-lg transition-all duration-300 hover:scale-105 hover:bg-brand-terracotta-dark sm:w-auto">
-                View Tours
+              <Link href="/tours/3-day-marrakech-to-merzouga-desert-tour" className="w-full rounded-xl border border-brand-terracotta bg-brand-terracotta px-7 py-4 text-center text-sm font-black text-white shadow-lg transition-all duration-300 hover:scale-105 hover:bg-brand-terracotta-dark sm:w-auto">
+                View the Private 3-Day Marrakech to Merzouga Tour
               </Link>
-              <a href={contactWhatsAppUrl} className="w-full rounded-xl border border-white/60 bg-brand-slate/70 px-8 py-4 text-center text-sm font-black uppercase tracking-wider text-white shadow-lg backdrop-blur-sm transition-all duration-300 hover:scale-105 hover:border-white hover:bg-brand-slate/90 sm:w-auto">
+            </div>
+            <div className="mt-4 flex flex-wrap items-center justify-center gap-x-5 gap-y-3 text-sm font-bold">
+              <Link href="/tours/3-day-marrakech-to-fes-desert-tour" className="text-white underline decoration-white/50 underline-offset-4 transition hover:decoration-white">
+                Prefer to finish in Fes? View the 3-day Marrakech to Fes tour
+              </Link>
+              <Link href="/tours" className="text-orange-100 underline decoration-orange-100/50 underline-offset-4 transition hover:decoration-orange-100">
+                Compare all routes
+              </Link>
+              <a href={contactWhatsAppUrl} className="text-orange-100 underline decoration-orange-100/50 underline-offset-4 transition hover:decoration-orange-100">
                 Ask on WhatsApp
               </a>
             </div>

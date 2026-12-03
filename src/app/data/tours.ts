@@ -20,6 +20,8 @@ export type FaqItem = {
 
 export type Tour = {
   slug: string;
+  /** ISO date of the last substantial change to this tour page. */
+  modifiedAt?: string;
   status: TourStatus;
   title: string;
   shortTitle: string;
@@ -256,6 +258,7 @@ export const tours: Tour[] = [
   // ─────────────────────────────────────────────────────────────────────────
   {
     slug: "3-day-marrakech-to-fes-desert-tour",
+    modifiedAt: "2026-12-03",
     status: "published",
     title: "3-Day Marrakech to Fes Desert Tour",
     shortTitle: "Marrakech to Fes Tour",
@@ -428,6 +431,7 @@ export const tours: Tour[] = [
   // ─────────────────────────────────────────────────────────────────────────
   {
     slug: "3-day-marrakech-to-merzouga-desert-tour",
+    modifiedAt: "2026-12-03",
     status: "published",
     title: "3-Day Marrakech to Merzouga Desert Tour",
     shortTitle: "3-Day Merzouga Tour",
@@ -589,7 +593,7 @@ export const tours: Tour[] = [
     seo: {
       title: "3-Day Marrakech to Merzouga Desert Tour",
       description:
-        "Book the specialist 3-day Marrakech to Merzouga desert tour with Dades Valley, Todra Gorge, Erg Chebbi camel trekking, Sahara camp, and private options.",
+        "Book a private 3-day Marrakech to Merzouga round trip, returning to Marrakech after Dades, Todra Gorge, camel trekking, and a luxury Sahara camp.",
     },
   },
 

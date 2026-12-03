@@ -25,7 +25,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
     ...tours.map((tour) => ({
       url: `${siteUrl}/tours/${tour.slug}`,
-      lastModified: lastSiteAudit,
+      lastModified: new Date(tour.modifiedAt ?? lastSiteAudit),
       changeFrequency: "weekly" as const,
       priority: 0.9,
     })),
