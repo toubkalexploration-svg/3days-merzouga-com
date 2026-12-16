@@ -3,8 +3,8 @@ import Link from "next/link";
 import { Header } from "../components/Header";
 import { JsonLd } from "../components/JsonLd";
 import { SectionHeading } from "../components/SectionHeading";
-import { SecureMailtoForm } from "../components/SecureMailtoForm";
-import { contactEmail, contactMailtoUrl, contactPhoneDisplay, contactWhatsAppUrl } from "../data/contact";
+import { WhatsAppEnquiryForm } from "../components/WhatsAppEnquiryForm";
+import { contactEmail, contactMailtoUrl, contactPhoneDisplay, createWhatsAppUrl } from "../data/contact";
 import { defaultOgImage, siteName, siteUrl } from "../data/site";
 
 export const metadata: Metadata = {
@@ -33,6 +33,9 @@ export const metadata: Metadata = {
 };
 
 export default function ContactPage() {
+  const contactWhatsAppUrl = createWhatsAppUrl(
+    "Hello 3 Days Merzouga, I would like help choosing a private desert tour.",
+  );
   const schema = {
     "@context": "https://schema.org",
     "@type": "ContactPage",
@@ -79,7 +82,7 @@ export default function ContactPage() {
             </div>
           </div>
 
-          <SecureMailtoForm
+          <WhatsAppEnquiryForm
             className="grid gap-4 rounded-2xl bg-[linear-gradient(135deg,#132028,#213946)] p-6 text-white shadow-lg ring-1 ring-white/10 sm:p-8"
           >
             <div className="grid gap-4 sm:grid-cols-2">
@@ -186,12 +189,12 @@ export default function ContactPage() {
               className="min-h-12 rounded-full bg-[#b8793c] px-6 font-black text-white shadow-md transition hover:-translate-y-0.5 hover:bg-[#96612f]"
               type="submit"
             >
-              Prepare Email Enquiry
+              Request availability on WhatsApp
             </button>
             <p className="text-xs leading-5 text-white/70">
-              This form opens your email application; the website does not store your message. Read our <Link href="/privacy" className="font-bold text-[#e8b86f] underline underline-offset-2">privacy policy</Link>.
+              This form creates a WhatsApp message for you to review and send. The website does not store your details or confirm a booking. Read our <Link href="/privacy" className="font-bold text-[#e8b86f] underline underline-offset-2">privacy policy</Link>.
             </p>
-          </SecureMailtoForm>
+          </WhatsAppEnquiryForm>
         </div>
       </section>
 

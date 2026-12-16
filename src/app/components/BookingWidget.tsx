@@ -1,10 +1,10 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { contactEmail, createWhatsAppUrl } from "../data/contact";
+import { createWhatsAppUrl } from "../data/contact";
 import type { Tour } from "../data/tours";
 import { getPriceForGroup } from "../data/tours";
-import { trackEmailClick, trackInquiryPrepared, trackWhatsAppClick } from "../lib/analytics";
+import { trackInquiryPrepared, trackWhatsAppClick } from "../lib/analytics";
 
 type BookingWidgetProps = {
   tour: Tour;
@@ -38,14 +38,11 @@ export function BookingWidget({ tour, idPrefix = "booking" }: BookingWidgetProps
   function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     trackInquiryPrepared(tour.title, total, people);
-    trackEmailClick("tour_booking_form", tour.slug);
-
     const formData = new FormData(event.currentTarget);
-    const subject = `Desert Tour Booking Request: ${tour.title} (${people} travelers)`;
-    const body = [
+    const message = [
       "Hello 3 Days Merzouga Team,",
       "",
-      "I would like to request a booking:",
+      "I would like to check availability and request a quote:",
       `Tour: ${tour.title}`,
       `Route: ${tour.departureCity} to ${tour.endingCity}`,
       `Travelers: ${people}`,
@@ -55,14 +52,15 @@ export function BookingWidget({ tour, idPrefix = "booking" }: BookingWidgetProps
       `Pickup location: ${formData.get("Pickup location") || "To be confirmed"}`,
       "",
       `Full name: ${formData.get("Name") || ""}`,
-      `Email: ${formData.get("Email") || ""}`,
+      `Email: ${formData.get("Email") || "Not provided"}`,
       `WhatsApp: ${formData.get("WhatsApp") || "Not provided"}`,
       "",
       "Special requests / route questions:",
       `${formData.get("Message") || "None"}`,
     ].join("\n");
 
-    window.location.href = `mailto:${contactEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    trackWhatsAppClick("tour_booking_form_submit", tour.slug);
+    window.location.href = createWhatsAppUrl(message);
   }
 
   return (
@@ -194,19 +192,20 @@ export function BookingWidget({ tour, idPrefix = "booking" }: BookingWidgetProps
           type="submit"
           className="min-h-12 rounded-full bg-[#b8793c] px-6 font-black text-white shadow-md transition hover:-translate-y-0.5 hover:bg-[#96612f] hover:shadow-lg"
         >
-          Prepare Email Enquiry
+          Continue on WhatsApp
         </button>
 
         <a
           href={whatsappUrl}
           onClick={() => trackWhatsAppClick("tour_booking_form", tour.slug)}
+          data-analytics-event="handled"
           className="inline-flex min-h-12 items-center justify-center rounded-full border border-[#1f9d55] bg-white px-6 text-center font-black text-[#147a41] transition hover:bg-[#f0fff6]"
         >
           Ask for This Tour on WhatsApp
         </a>
 
         <p className="text-center text-xs leading-5 text-slate-600">
-          This prepares an enquiry in your email application; it does not send automatically or confirm a booking. We verify availability, accommodation, inclusions, and the final price before requesting payment.
+          This opens a prefilled WhatsApp message for you to review and send. It does not confirm a booking. We verify availability, accommodation, inclusions, and the final price before requesting payment.
         </p>
 
         <div className="rounded-xl bg-slate-50 p-4 text-sm text-slate-700">

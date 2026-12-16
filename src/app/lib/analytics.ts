@@ -46,7 +46,7 @@ export function trackTourBookingClick(tourTitle: string, location: string) {
 
 /** Track preparation of a mailto enquiry. This is not a confirmed submission or booking. */
 export function trackInquiryPrepared(tourTitle: string, estimatedTotal?: number, travelers?: number) {
-  trackEvent("email_inquiry_prepared", {
+  trackEvent("whatsapp_enquiry_prepared", {
     event_category: "contact",
     tour_title: tourTitle,
     value: estimatedTotal,

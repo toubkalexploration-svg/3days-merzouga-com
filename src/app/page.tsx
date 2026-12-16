@@ -4,9 +4,10 @@ import Link from "next/link";
 import { Header } from "./components/Header";
 import { JsonLd } from "./components/JsonLd";
 import { SectionHeading } from "./components/SectionHeading";
-import { TripadvisorReviewWidget } from "./components/TripadvisorReviewWidget";
+import { OperatorTrustCard } from "./components/OperatorTrustCard";
 import { TourCard } from "./components/TourCard";
-import { contactEmail, contactPhoneDisplay, contactWhatsAppUrl } from "./data/contact";
+import { TrackedCta } from "./components/TrackedCta";
+import { contactEmail, contactPhoneDisplay, createWhatsAppUrl } from "./data/contact";
 import { operatorGoogleProfileUrl, operatorName, operatorUrl, photos } from "./data/site";
 import { siteUrl, tours } from "./data/tours";
 
@@ -92,6 +93,10 @@ const schema = [
 ];
 
 export default function Home() {
+  const heroWhatsAppUrl = createWhatsAppUrl(
+    "Hello 3 Days Merzouga, I am planning a private desert tour. Please check availability and price for my travel dates.",
+  );
+
   return (
     <main className="min-h-screen">
       <JsonLd data={schema} />
@@ -109,30 +114,43 @@ export default function Home() {
         <div className="absolute inset-0 -z-10 bg-brand-slate/65" />
         <div className="relative z-10 mx-auto max-w-7xl px-4 py-20 text-center sm:px-6 lg:px-8">
           <div className="mx-auto max-w-4xl">
-            <p className="mb-6 inline-flex items-center rounded-full bg-brand-slate/80 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.2em] text-orange-200 shadow-lg backdrop-blur-sm">
-              Morocco Sahara tour company
+            <p className="mb-5 inline-flex items-center rounded-full border border-white/20 bg-brand-slate/75 px-4 py-2 text-xs font-bold uppercase tracking-[0.18em] text-orange-100 shadow-lg backdrop-blur-sm">
+              Private tour · Luxury camp included · From €230 pp
             </p>
             <h1 className="mx-auto max-w-4xl text-4xl font-black uppercase leading-[1.12] tracking-normal text-white drop-shadow-[0_4px_14px_rgba(0,0,0,0.7)] sm:text-5xl md:text-6xl">
-              Marrakech to <span className="text-[#e8b86f]">Merzouga</span> desert tours
+              Your private Marrakech to <span className="text-[#f2c987]">Merzouga</span> desert tour
             </h1>
             <p className="mx-auto mt-6 max-w-2xl text-base font-semibold leading-relaxed text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.8)] md:text-lg">
-              Compare private Sahara tours from Marrakech, from focused 3-day and 4-day Merzouga itineraries to a 6-day journey through Fes, Volubilis, and Chefchaouen.
+              Cross the Atlas Mountains, sleep in an ensuite Sahara camp, and ride into the Erg Chebbi dunes—with a local driver and a route built around your group.
             </p>
-            <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
-              <Link href="/tours/3-day-marrakech-to-merzouga-desert-tour" className="w-full rounded-xl border border-brand-terracotta bg-brand-terracotta px-7 py-4 text-center text-sm font-black text-white shadow-lg transition-all duration-300 hover:scale-105 hover:bg-brand-terracotta-dark sm:w-auto">
-                View the Private 3-Day Marrakech to Merzouga Tour
-              </Link>
+            <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+              <TrackedCta
+                href={heroWhatsAppUrl}
+                kind="whatsapp"
+                location="homepage_hero_primary"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#25d366] px-7 py-4 text-center text-base font-black text-[#092e1a] shadow-[0_14px_34px_rgba(10,80,46,0.36)] transition hover:-translate-y-0.5 hover:bg-[#38e178] sm:w-auto"
+              >
+                Check dates &amp; price on WhatsApp
+                <span aria-hidden="true">→</span>
+              </TrackedCta>
+              <TrackedCta
+                href="/tours/3-day-marrakech-to-merzouga-desert-tour"
+                location="homepage_hero_itinerary"
+                className="w-full rounded-xl border border-white/45 bg-white/10 px-7 py-4 text-center text-sm font-black text-white backdrop-blur-sm transition hover:bg-white hover:text-brand-slate sm:w-auto"
+              >
+                See the 3-day itinerary
+              </TrackedCta>
             </div>
-            <div className="mt-4 flex flex-wrap items-center justify-center gap-x-5 gap-y-3 text-sm font-bold">
+            <p className="mt-4 text-sm font-semibold text-white/90">
+              No payment needed · Ask a question first · Usually answered directly by our local team
+            </p>
+            <div className="mt-5 flex flex-wrap items-center justify-center gap-x-5 gap-y-3 text-sm font-bold">
               <Link href="/tours/3-day-marrakech-to-fes-desert-tour" className="text-white underline decoration-white/50 underline-offset-4 transition hover:decoration-white">
-                Prefer to finish in Fes? View the 3-day Marrakech to Fes tour
+                Finishing in Fes? See that route
               </Link>
               <Link href="/tours" className="text-orange-100 underline decoration-orange-100/50 underline-offset-4 transition hover:decoration-orange-100">
                 Compare all routes
               </Link>
-              <a href={contactWhatsAppUrl} className="text-orange-100 underline decoration-orange-100/50 underline-offset-4 transition hover:decoration-orange-100">
-                Ask on WhatsApp
-              </a>
             </div>
           </div>
         </div>
@@ -291,7 +309,7 @@ export default function Home() {
                 </Link>
               </div>
             </div>
-            <TripadvisorReviewWidget />
+            <OperatorTrustCard />
           </div>
         </div>
       </section>

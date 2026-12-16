@@ -34,6 +34,7 @@ export function Analytics() {
           document.addEventListener('click', function(e) {
             var el = e.target && e.target.closest ? e.target.closest('a, button') : null;
             if (!el) return;
+            if (el.getAttribute('data-analytics-event') === 'handled') return;
             var href = el.getAttribute('href') || '';
             if (href.indexOf('wa.me') !== -1 || href.indexOf('whatsapp.com') !== -1) {
               gtag('event', 'whatsapp_click', {

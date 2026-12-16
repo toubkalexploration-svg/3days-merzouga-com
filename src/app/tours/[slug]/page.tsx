@@ -147,16 +147,16 @@ export default async function TourPage({ params }: PageProps) {
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
               <a
-                href="#booking"
-                className="rounded-full bg-[#b8793c] px-6 py-3 text-center text-sm font-black text-white shadow-lg transition hover:-translate-y-0.5 hover:bg-[#96612f]"
+                href={tourWhatsAppUrl}
+                className="rounded-full bg-[#25d366] px-6 py-3 text-center text-sm font-black text-[#092e1a] shadow-lg transition hover:-translate-y-0.5 hover:bg-[#38e178]"
               >
-                Check price &amp; book
+                Check dates &amp; price on WhatsApp
               </a>
               <a
-                href="#itinerary"
+                href="#booking"
                 className="rounded-full border border-white/50 bg-white/10 px-6 py-3 text-center text-sm font-black text-white backdrop-blur transition hover:-translate-y-0.5 hover:border-white hover:bg-white/20"
               >
-                View day-by-day itinerary
+                Calculate group price
               </a>
             </div>
           </div>
