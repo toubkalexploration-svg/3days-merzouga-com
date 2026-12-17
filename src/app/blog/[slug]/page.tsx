@@ -12,6 +12,7 @@ type PageProps = {
 };
 
 const seoTitles: Record<string, string> = {
+  "merzouga-weather-january-february-march-april-2027": "Merzouga Weather January–April 2027: Temperatures",
   "why-3-day-marrakech-to-merzouga-tour-is-popular": "Why the 3-Day Marrakech to Merzouga Tour Is Popular",
   "3-day-marrakech-to-merzouga-desert-tour-guide": "3-Day Marrakech to Merzouga Desert Tour Guide",
   "best-time-to-visit-merzouga": "Best Time to Visit Merzouga: Monthly Guide",

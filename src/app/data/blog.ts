@@ -27,6 +27,144 @@ export type BlogPost = {
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: "merzouga-weather-january-february-march-april-2027",
+    title: "Merzouga Weather January to April 2027: Desert Temperatures & Packing Guide",
+    excerpt:
+      "Plan a Merzouga desert trip from January to April 2027 with evidence-based monthly temperatures, cold-night advice, seasonal weather context, and a practical Sahara packing list.",
+    seoDescription:
+      "Merzouga weather from January to April 2027: historical highs and lows, cold desert nights, monthly travel advice, and an essential packing list.",
+    publishedAt: "2026-12-17",
+    readingTime: "10 min read",
+    primaryTourSlug: "3-day-marrakech-to-merzouga-desert-tour",
+    heroImage: photos.camelCaravanSunset.src,
+    heroImageAlt: "Camel caravan crossing the Erg Chebbi dunes near Merzouga during a cool winter sunset",
+    sourceLinks: [
+      {
+        label: "Merzouga 1991–2020 ERA5-Land daily temperature data used for our calculations",
+        href: "https://archive-api.open-meteo.com/v1/archive?latitude=31.099&longitude=-4.012&start_date=1991-01-01&end_date=2020-04-30&daily=temperature_2m_max%2Ctemperature_2m_min%2Ctemperature_2m_mean&timezone=Africa%2FCasablanca&models=era5_land",
+      },
+      {
+        label: "Open-Meteo Historical Weather API: ERA5 and ERA5-Land methodology",
+        href: "https://open-meteo.com/en/docs/historical-weather-api",
+      },
+      {
+        label: "Copernicus Climate Data Store: ERA5 monthly averaged data",
+        href: "https://cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels-monthly-means",
+      },
+      {
+        label: "World Meteorological Organization: November 2026 El Niño/La Niña Update",
+        href: "https://public.wmo.int/resources/publication-series/el-ninola-nina-updates/november-2026",
+      },
+      {
+        label: "World Meteorological Organization: weather, climate and 30-year normals",
+        href: "https://wmo.int/themes/weather",
+      },
+    ],
+    sections: [
+      {
+        heading: "What weather should you expect in Merzouga from January to April 2027?",
+        body: [
+          "Merzouga is dry, sunny and strongly seasonal, but the Sahara is not hot all year. From January to April, average afternoons become progressively warmer while nights remain much cooler than the daytime. For travelers, that day-to-night temperature swing matters more than a single headline temperature.",
+          "For this guide, we calculated 1991–2020 averages from ERA5-Land daily data at Merzouga's coordinates near the Erg Chebbi dunes. The results show average daily highs of 16.9°C in January, 19.5°C in February, 23.9°C in March and 28.1°C in April. Average daily lows rise from 3.5°C in January to 13.9°C in April.",
+          "These figures describe climate, not a guaranteed forecast for your exact 2027 dates. A reliable local daily forecast only becomes useful much closer to departure. Use the monthly averages to choose clothing and travel timing, then check the short-range forecast again during the week before your tour.",
+        ],
+      },
+      {
+        heading: "Merzouga temperature averages for January–April",
+        body: [
+          "January: average high 16.9°C (62°F); average low 3.5°C (38°F). In the historical baseline, the central 80% of daily highs ran from about 12.7°C to 21.0°C, while nightly lows ran from about -0.3°C to 7.3°C.",
+          "February: average high 19.5°C (67°F); average low 5.9°C (43°F). The central 80% of daily highs ran from about 14.7°C to 23.9°C, with lows from about 2.2°C to 9.6°C.",
+          "March: average high 23.9°C (75°F); average low 9.8°C (50°F). The central 80% of daily highs ran from about 19.1°C to 28.5°C, with lows from about 6.0°C to 13.7°C.",
+          "April: average high 28.1°C (83°F); average low 13.9°C (57°F). The central 80% of daily highs ran from about 23.3°C to 32.9°C, with lows from about 9.9°C to 18.2°C.",
+          "The ranges above are percentiles calculated from the same 1991–2020 ERA5-Land series, not record forecasts. Unusually cold, hot or windy days can fall outside them.",
+        ],
+      },
+      {
+        heading: "Merzouga weather in January 2027",
+        body: [
+          "January is the coldest of these four months and an excellent time for walking on the dunes without intense heat. Afternoon sunshine can feel comfortable, especially in sheltered places, but shade and wind make the air feel cooler. As soon as the sun drops, temperatures fall quickly.",
+          "The 1991–2020 baseline produced an average January high of 16.9°C and low of 3.5°C. Roughly one in ten January nights in the series fell to around -0.3°C or colder, and the lowest daily minimum in that 30-year dataset was -5.9°C. That does not mean your night will freeze, but it does mean a warm jacket is essential rather than optional.",
+          "For a January desert camp, pack thermal or warm sleepwear, a fleece, an insulated jacket, closed shoes, warm socks and a hat. Confirm that your tent has the heating and bedding standard promised in your quote. Our published private tours normally include a luxury ensuite camp with a real bed and heating/AC, subject to the confirmed property.",
+        ],
+        decisionLink: {
+          label: "See what to pack for a Merzouga desert tour",
+          href: "/blog/what-to-pack-for-merzouga-desert-tour",
+        },
+      },
+      {
+        heading: "Merzouga weather in February 2027",
+        body: [
+          "February is still a winter month in Merzouga, but average afternoons are around 2.6°C warmer than January. The historical average high is 19.5°C and the average low is 5.9°C. Sunny afternoons may be mild enough for a light layer, while sunrise camel rides and evenings still require a proper jacket.",
+          "February suits travelers who want comfortable daytime temperatures and cooler dunes. It is also a good photography month because you can spend time outside around sunrise and sunset without the stronger heat of late spring. Keep a wind-resistant outer layer accessible in the vehicle rather than buried in your suitcase.",
+          "A cold spell remains possible. The coldest February daily minimum in the 1991–2020 reanalysis was -3.4°C, even though the monthly average low was well above freezing. Pack for the cool end of the range and remove layers as the day warms.",
+        ],
+      },
+      {
+        heading: "Merzouga weather in March 2027",
+        body: [
+          "March is a transition month and one of the most balanced periods for a Merzouga desert tour. The 1991–2020 average high is 23.9°C and the average low is 9.8°C. Daytime conditions are normally warm rather than extreme, while evenings remain cool enough for a fleece or light insulated jacket.",
+          "Variability increases as spring develops. In the historical series, the central 80% of March daily highs ranged from about 19.1°C to 28.5°C, and the warmest day reached 34.8°C. A single trip can therefore include a cool, windy afternoon and a much warmer day.",
+          "March is also a month when travelers should be prepared for blowing sand. Desert wind is not constant, and a seasonal outlook cannot tell you which exact day may be dusty. Sunglasses, a scarf or buff, lip balm and a secure bag for cameras and phones are useful even when the forecast looks mostly sunny.",
+        ],
+      },
+      {
+        heading: "Merzouga weather in April 2027",
+        body: [
+          "April feels more like warm spring approaching summer. The historical average high is 28.1°C and the average low is 13.9°C. Most travelers can expect warm afternoons, mild evenings and a much smaller need for heavy winter clothing than in January or February.",
+          "Hot days are possible. The central 80% of April highs in the baseline ran from about 23.3°C to 32.9°C, while the highest daily maximum reached 36.9°C. Schedule exposed activities for morning or late afternoon, carry water and use high-SPF sunscreen even if the air does not initially feel oppressive.",
+          "Do not remove every warm layer from your bag. A windy sunset, an open 4x4 transfer or a late evening outside can still feel cool after a hot afternoon. A light jacket or fleece is usually sufficient, but individual weather systems can produce exceptions.",
+        ],
+      },
+      {
+        heading: "What does the 2027 seasonal outlook actually tell us?",
+        body: [
+          "The World Meteorological Organization's November 2026 update says El Niño is strongly favored to continue into boreal spring 2027, with a near-100% probability for January–March and a 90% probability for February–April. WMO also emphasizes that seasonal products describe the likelihood of broad conditions over several months; they do not predict the exact temperature, wind or rainfall in Merzouga on a particular travel date.",
+          "For December 2026 to February 2027, WMO's global multi-model outlook indicates an increased likelihood of above-normal temperatures across almost all land areas. That global signal is useful context, but it is not a license to add a fixed number of degrees to Merzouga's historical averages. A warm seasonal tendency can still contain cold nights and short cold spells.",
+          "The honest planning method is therefore two-stage: use long-term local climate data now, then use a current forecast close to departure. Avoid websites claiming precise daily Merzouga temperatures months in advance.",
+        ],
+      },
+      {
+        heading: "Does it rain in Merzouga between January and April?",
+        body: [
+          "Merzouga has an arid desert climate, so long dry periods are normal. However, dry does not mean rain is impossible. Brief showers or occasional heavier events can occur, and desert ground can produce rapid runoff where water channels cross roads or tracks.",
+          "Rainfall is much less predictable than the gradual seasonal temperature rise. Do not plan around a promise of zero rain, and do not treat a monthly climate average as a daily forecast. A light waterproof shell takes little luggage space and also works as a wind layer.",
+          "Route conditions are checked operationally. If unusual rain, mountain snow or flooding affects a road between Marrakech and Merzouga, timing or stops may need to change. Your driver and local authorities make the safety decision based on current conditions, not a seasonal blog article.",
+        ],
+      },
+      {
+        heading: "What to wear in the Merzouga desert from January to April",
+        body: [
+          "January and February: bring a base layer, long trousers, fleece, insulated jacket, warm sleepwear, closed shoes, warm socks and a hat. Add sunglasses, sunscreen and a scarf for sun and blowing sand.",
+          "March: use lighter layers during the day but keep a fleece or light insulated jacket for sunrise, sunset and camp. Pack breathable shirts, long trousers, closed walking shoes, sun protection and a wind-resistant shell.",
+          "April: prioritize breathable clothing, a sun hat, high-SPF sunscreen, sunglasses and water. Keep one light warm layer for evening and a scarf or buff for dusty conditions. Sandals can work at camp, but closed shoes are better for cool mornings, walking and windy sand.",
+          "Across all four months, layering is better than one bulky item. The same day can move from a cold early departure in the Atlas Mountains to warm desert sunshine and then a cool camp evening.",
+        ],
+      },
+      {
+        heading: "Is January, February, March or April best for Merzouga?",
+        body: [
+          "Choose January if you value cool walking conditions, quieter-feeling dunes and do not mind genuinely cold nights. Choose February for mild afternoons with a winter atmosphere. Choose March for the strongest balance between warm days and cool evenings. Choose April if you prefer heat and lighter evenings but can manage hotter afternoons.",
+          "There is no universally best month. Families with young children may prefer March or early April, while hikers and photographers may enjoy January or February. Travelers sensitive to heat should avoid assuming that every April day will remain below 30°C.",
+          "Whichever month you choose, ask for the exact accommodation standard, confirm heating or cooling arrangements, and share any health or mobility concerns before booking. A private route makes it easier to adjust stops and pacing around the day's actual weather.",
+        ],
+        decisionLink: {
+          label: "View the private 3-day Marrakech to Merzouga tour",
+          href: "/tours/3-day-marrakech-to-merzouga-desert-tour",
+        },
+      },
+      {
+        heading: "Frequently asked questions about Merzouga winter weather",
+        body: [
+          "Is Merzouga cold in January? Yes, especially before sunrise and after sunset. The 1991–2020 average January low is 3.5°C, and freezing nights occurred in the historical dataset.",
+          "Is April too hot for Merzouga? Not usually for a well-timed itinerary, but hot afternoons above 30°C are common enough to plan around. The historical average April high is 28.1°C, and some days have been considerably hotter.",
+          "Can anyone know the exact Merzouga weather for my 2027 dates now? No. Seasonal outlooks show broad probabilities, not an exact local daily forecast. Check a reputable short-range forecast during the week before travel.",
+          "Do I need a jacket in the Sahara? Yes for January and February, and usually for March evenings. In April, carry at least a light layer for wind, sunset and early departures.",
+          "Are desert camp tents heated? Standards vary by camp. Our normal published package includes a luxury ensuite tent with heating/AC, but the exact property and facilities are confirmed in writing before booking.",
+        ],
+      },
+    ],
+  },
+  {
     slug: "why-3-day-marrakech-to-merzouga-tour-is-popular",
     title: "Why the 3-Day Marrakech to Merzouga Tour Became Morocco's Classic Sahara Route",
     excerpt:
